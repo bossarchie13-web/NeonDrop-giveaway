@@ -69,8 +69,71 @@
     }
 
     .brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; color: var(--green); }
-    .brand span { color: var(--purple); }
+    @keyframes neonTitleFlow {
+      0% {
+        background-position: 0% 50%;
+        text-shadow: 0 0 12px rgba(0, 255, 102, 0.45), 0 0 24px rgba(0, 229, 255, 0.25);
+      }
+      50% {
+        background-position: 100% 50%;
+        text-shadow: 0 0 16px rgba(191, 0, 255, 0.55), 0 0 28px rgba(0, 229, 255, 0.35);
+      }
+      100% {
+        background-position: 0% 50%;
+        text-shadow: 0 0 12px rgba(0, 255, 102, 0.45), 0 0 24px rgba(0, 229, 255, 0.25);
+      }
+    }
+    @keyframes brandFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.5px); }
+    }
+    @keyframes slashPulse {
+      0%, 100% { opacity: 0.65; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.06); }
+    }
+    .brand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--purple), var(--amber), var(--green));
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonTitleFlow 4.2s ease-in-out infinite, brandFloat 3s ease-in-out infinite;
+      padding-bottom: 3px;
+    }
+    .brand::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--purple));
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+      animation: slashPulse 2.4s ease-in-out infinite;
+    }
+    .brand span {
+      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--green));
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonTitleFlow 3.5s ease-in-out infinite reverse;
+    }
+    .brand-slash {
+      color: var(--cyan) !important;
+      background: none !important;
+      -webkit-text-fill-color: var(--cyan) !important;
+      font-weight: 800;
+      opacity: 0.9;
+    }
     .live-badge {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
       border-radius: 999px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.6px;
@@ -436,7 +499,7 @@
   <div class="container">
     <header>
       <div class="brand-wrap">
-        <div class="brand">NEON<span>DROP</span> // GIVEAWAY</div>
+        <div class="brand" aria-label="NEONDROP // GIVEAWAY">NEON<span>DROP</span><span class="brand-slash">//</span>GIVEAWAY</div>
         <div class="live-badge"><span class="live-dot"></span>LIVE HUB • <span id="onlineCount">142</span> ONLINE</div>
       </div>
       <div class="meta-bar">
@@ -490,7 +553,10 @@
         <div class="receipt-cell">
           <small>Ticket ID &amp; Roblox Username</small>
           <div class="cell-row">
-            <strong id="receiptUser">-</strong>
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+              <img id="receiptUserAvatar" class="tracked-avatar" style="display: inline-block; width: 28px; height: 28px;" alt="Roblox User Avatar" />
+              <strong id="receiptUser" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">-</strong>
+            </div>
             <button type="button" class="btn-copy" id="copyReceiptUserBtn">Copy</button>
           </div>
         </div>
@@ -699,6 +765,36 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    async function fetchRobloxAvatarByUsername(username) {
+      const clean = (username || "").trim();
+      const fallback = makeStyledAvatarSvg(clean);
+      if (!clean) return fallback;
+      try {
+        const res = await fetch("https://users.roblox.com/v1/usernames/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usernames: [clean], excludeBannedUsers: false })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const match = (data.data || [])[0];
+          if (match && match.id) {
+            const tRes = await fetch(
+              `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${match.id}&size=150x150&format=Png&isCircular=true`
+            );
+            if (tRes.ok) {
+              const tData = await tRes.json();
+              const thumb = (tData.data || [])[0];
+              if (thumb && thumb.state === "Completed" && thumb.imageUrl) {
+                return thumb.imageUrl;
+              }
+            }
+          }
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
     function makeStyledAvatarSvg(username) {
       const clean = (username || "RBLX").trim();
       const initials = clean.slice(0, 2).toUpperCase() || "RB";
@@ -826,6 +922,7 @@
 
             trackedProfile = {
               username: match.name,
+              displayName: match.displayName || match.name,
               userId: match.id,
               profileUrl: url,
               avatarUrl: resolvedAvatar
@@ -932,6 +1029,13 @@
       const queueNum = info.queueNum || 1;
       document.getElementById("queuePositionBadge").textContent = `Queue #${queueNum} • Priority Delivery`;
       document.getElementById("receiptUser").textContent = `${ticketLabel}${info.username}`;
+      const rAv = document.getElementById("receiptUserAvatar");
+      if (rAv) {
+        rAv.src = makeStyledAvatarSvg(info.username);
+        fetchRobloxAvatarByUsername(info.username).then(url => {
+          if (rAv && url) rAv.src = url;
+        });
+      }
       document.getElementById("receiptLink").textContent = info.profileLink || "Auto-tracked";
       document.getElementById("receiptItem").textContent = `${info.itemName} (${info.category})`;
       document.getElementById("receiptMeta").textContent = `${info.time} • IP: ${userIp}`;

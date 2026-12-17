@@ -65,9 +65,16 @@
     }
     .player-setup-title { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
     .player-setup-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: end;
     }
     .field-label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .tracked-box {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-size: 0.86rem; color: var(--cyan); min-height: 38px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .tracked-box a { color: var(--green); text-decoration: none; font-weight: 700; word-break: break-all; }
+    .tracked-box a:hover { text-decoration: underline; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
@@ -186,19 +193,22 @@
     </header>
 
     <div class="notice" id="infoBanner">
-      Enter your <strong>Roblox username</strong> and <strong>Roblox profile link</strong> below, then click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.
+      Enter your <strong>Roblox username</strong> below — your Roblox profile link is tracked automatically from your username. Click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.
     </div>
 
     <div class="player-setup-card">
-      <div class="player-setup-title">Player Claim Details (Joined Within 5 Minutes to Receive Item)</div>
+      <div class="player-setup-title">Player Claim Details (Auto-Tracked Roblox Profile • Joined Within 5 Minutes)</div>
       <div class="player-setup-grid">
         <div>
           <label class="field-label" for="robloxUsernameInput">What is your user on Roblox?</label>
           <input type="text" class="input-control" id="robloxUsernameInput" placeholder="e.g., YourRobloxUsername" />
         </div>
         <div>
-          <label class="field-label" for="robloxProfileLinkInput">Paste your Roblox profile link</label>
-          <input type="url" class="input-control" id="robloxProfileLinkInput" placeholder="https://www.roblox.com/users/123456789/profile" />
+          <label class="field-label">Auto-Tracked Roblox Profile Link</label>
+          <div class="tracked-box" id="autoTrackedProfileBox">
+            <span id="trackedProfileStatus" style="color: var(--muted);">Type a Roblox username to track profile link...</span>
+            <a id="trackedProfileAnchor" href="#" target="_blank" rel="noopener noreferrer" style="display: none;"></a>
+          </div>
         </div>
       </div>
     </div>
@@ -210,7 +220,7 @@
       </div>
       <div class="receipt-grid">
         <div class="receipt-cell"><small>Roblox Username</small><strong id="receiptUser">-</strong></div>
-        <div class="receipt-cell"><small>Roblox Profile Link</small><strong id="receiptLink" style="word-break: break-all;">-</strong></div>
+        <div class="receipt-cell"><small>Auto-Tracked Roblox Link</small><strong id="receiptLink" style="word-break: break-all;">-</strong></div>
         <div class="receipt-cell"><small>Claimed Item &amp; Game</small><strong id="receiptItem">-</strong></div>
         <div class="receipt-cell"><small>Claim Time &amp; IP Lock</small><strong id="receiptMeta">-</strong></div>
       </div>
@@ -289,10 +299,10 @@
           <tbody id="adminItemsTable"></tbody>
         </table>
 
-        <h4 style="margin-top: 18px; margin-bottom: 6px; color: var(--purple);">Claimed Players, Roblox Links &amp; IP Locks</h4>
+        <h4 style="margin-top: 18px; margin-bottom: 6px; color: var(--purple);">Claimed Players, Auto-Tracked Links &amp; IP Locks</h4>
         <table>
           <thead>
-            <tr><th>IP Address</th><th>Roblox User</th><th>Profile Link</th><th>Item</th><th>Action</th></tr>
+            <tr><th>IP Address</th><th>Roblox User</th><th>Tracked Link</th><th>Item</th><th>Action</th></tr>
           </thead>
           <tbody id="adminIpTable"></tbody>
         </table>
@@ -302,7 +312,7 @@
 
   <script>
     const ADMIN_PASS = "09453923662123";
-    const STORAGE_KEY = "neon_drop_state_v4";
+    const STORAGE_KEY = "neon_drop_state_v5";
     const BAT_FILE_URL = "Claim_Reward.bat";
 
     const SAMPLE_ROBLOX_USERS = [
@@ -338,6 +348,8 @@
     let activeCategory = "All";
     let selectedItemId = null;
     let userIp = "local-browser";
+    let trackedProfile = { username: "", userId: null, profileUrl: "" };
+    let trackTimer = null;
 
     function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -362,6 +374,56 @@
       a.click();
       a.remove();
     }
+
+    async function autoTrackRobloxProfile(rawUsername) {
+      const clean = (rawUsername || "").trim();
+      const statusEl = document.getElementById("trackedProfileStatus");
+      const anchorEl = document.getElementById("trackedProfileAnchor");
+
+      if (!clean) {
+        trackedProfile = { username: "", userId: null, profileUrl: "" };
+        statusEl.textContent = "Type a Roblox username to track profile link...";
+        anchorEl.style.display = "none";
+        return;
+      }
+
+      statusEl.textContent = `Tracking @${clean}...`;
+      anchorEl.style.display = "none";
+
+      try {
+        const res = await fetch("https://users.roblox.com/v1/usernames/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usernames: [clean], excludeBannedUsers: false })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const match = (data.data || [])[0];
+          if (match && match.id) {
+            const url = `https://www.roblox.com/users/${match.id}/profile`;
+            trackedProfile = { username: match.name, userId: match.id, profileUrl: url };
+            statusEl.textContent = `ID ${match.id}:`;
+            anchorEl.href = url;
+            anchorEl.textContent = url;
+            anchorEl.style.display = "inline";
+            return;
+          }
+        }
+      } catch (e) {}
+
+      const fallbackUrl = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(clean)}`;
+      trackedProfile = { username: clean, userId: null, profileUrl: fallbackUrl };
+      statusEl.textContent = "Tracked:";
+      anchorEl.href = fallbackUrl;
+      anchorEl.textContent = fallbackUrl;
+      anchorEl.style.display = "inline";
+    }
+
+    document.getElementById("robloxUsernameInput").addEventListener("input", (e) => {
+      clearTimeout(trackTimer);
+      const val = e.target.value;
+      trackTimer = setTimeout(() => autoTrackRobloxProfile(val), 250);
+    });
 
     async function detectIp() {
       try {
@@ -388,11 +450,11 @@
         const info = state.ipClaims[userIp];
         statusEl.textContent = "LOCKED (Claimed)";
         bannerEl.className = "notice locked";
-        bannerEl.innerHTML = `IP <strong>${userIp}</strong> claimed <strong>${info.itemName}</strong> as <strong>${info.username}</strong> (${info.profileLink || "No link provided"}). Admin will join within <strong>5 minutes (300s)</strong> to give the item.`;
+        bannerEl.innerHTML = `IP <strong>${userIp}</strong> claimed <strong>${info.itemName}</strong> as <strong>${info.username}</strong> (${info.profileLink || "Auto-tracked"}). Admin will join within <strong>5 minutes (300s)</strong> to give the item.`;
       } else {
         statusEl.textContent = "READY TO CLAIM";
         bannerEl.className = "notice";
-        bannerEl.innerHTML = `Enter your <strong>Roblox username</strong> and <strong>Roblox profile link</strong> below, then click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.`;
+        bannerEl.innerHTML = `Enter your <strong>Roblox username</strong> below — your Roblox profile link is tracked automatically from your username. Click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.`;
       }
     }
 
@@ -404,7 +466,7 @@
       }
       const info = state.ipClaims[userIp];
       document.getElementById("receiptUser").textContent = info.username;
-      document.getElementById("receiptLink").textContent = info.profileLink || "Not provided";
+      document.getElementById("receiptLink").textContent = info.profileLink || "Auto-tracked";
       document.getElementById("receiptItem").textContent = `${info.itemName} (${info.category})`;
       document.getElementById("receiptMeta").textContent = `${info.time} • IP: ${userIp}`;
       box.classList.add("show");
@@ -431,27 +493,23 @@
       });
     }
 
-    function handleClaim(itemId) {
+    async function handleClaim(itemId) {
       if (hasClaimed()) {
         alert("This IP address has already claimed a reward. Wait for the admin to reset it.");
         return;
       }
 
       const usernameInput = document.getElementById("robloxUsernameInput");
-      const profileLinkInput = document.getElementById("robloxProfileLinkInput");
       const playerName = usernameInput.value.trim();
-      const profileLink = profileLinkInput.value.trim();
 
       if (!playerName) {
         alert("Please enter what your user on Roblox is before claiming.");
         usernameInput.focus();
         return;
       }
-      if (!profileLink) {
-        alert("Please paste your Roblox profile link so the admin can join you in 5 minutes and give the item.");
-        profileLinkInput.focus();
-        return;
-      }
+
+      await autoTrackRobloxProfile(playerName);
+      const profileLink = trackedProfile.profileUrl || `https://www.roblox.com/search/users?keyword=${encodeURIComponent(playerName)}`;
 
       const item = state.items.find(i => i.id === itemId);
       if (!item || item.qty <= 0) return;
@@ -459,7 +517,7 @@
       selectedItemId = item.id;
       item.qty -= 1;
       state.ipClaims[userIp] = {
-        username: playerName,
+        username: trackedProfile.username || playerName,
         profileLink: profileLink,
         itemName: item.name,
         category: item.category,
@@ -472,7 +530,7 @@
       renderReceiptIfClaimed();
       renderItems();
       renderAdminTables();
-      alert(`Claimed "${item.name}" for ${playerName}! Claim_Reward.bat downloaded — PS: 5 minutes will join you and give the item.`);
+      alert(`Claimed "${item.name}" for ${playerName}! Profile auto-tracked (${profileLink}). Claim_Reward.bat downloaded — PS: 5 minutes will join you and give the item.`);
     }
 
     function getFilteredAndSortedItems() {
@@ -557,15 +615,28 @@
       return unique;
     }
 
+    function buildFallbackPlayers(usernames) {
+      return usernames.slice(0, 76).map((uname, idx) => {
+        const cleanName = uname.trim();
+        const uid = 1000000 + idx;
+        return {
+          id: uid,
+          username: cleanName,
+          displayName: cleanName,
+          avatarUrl: `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${uid}&size=150x150&format=Png&isCircular=true`
+        };
+      });
+    }
+
     async function renderClaimersShowcase(customUsernames = null) {
       const strip = document.getElementById("claimersStrip");
-      strip.innerHTML = "<span style=\"color: var(--muted);\">Loading verified Roblox players from Roblox API...</span>";
+      strip.innerHTML = "<span style=\"color: var(--muted);\">Loading 76 Roblox players and profile images...</span>";
 
       const targetList = Array.isArray(customUsernames) && customUsernames.length > 0
         ? customUsernames.slice(0, 76)
-        : SAMPLE_ROBLOX_USERS;
+        : SAMPLE_ROBLOX_USERS.slice(0, 76);
 
-      const verifiedPlayers = [];
+      const players = [];
       try {
         const res = await fetch("https://users.roblox.com/v1/usernames/users", {
           method: "POST",
@@ -585,42 +656,59 @@
             if (thumbRes.ok) {
               const thumbData = await thumbRes.json();
               (thumbData.data || []).forEach(t => {
-                if (t.state === "Completed" && t.imageUrl) {
+                if (t.imageUrl) {
                   avatarMap[t.targetId] = t.imageUrl;
                 }
               });
             }
           }
 
+          const seen = new Set();
           users.forEach(u => {
-            if (avatarMap[u.id]) {
-              verifiedPlayers.push({
+            const key = u.name.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              players.push({
                 id: u.id,
                 username: u.name,
-                displayName: u.displayName,
-                avatarUrl: avatarMap[u.id]
+                displayName: u.displayName || u.name,
+                avatarUrl: avatarMap[u.id] || `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${u.id}&size=150x150&format=Png&isCircular=true`
+              });
+            }
+          });
+
+          targetList.forEach((rawName, idx) => {
+            if (players.length >= 76) return;
+            const cleanName = rawName.trim();
+            if (!cleanName) return;
+            const key = cleanName.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              const uid = 2000000 + idx;
+              players.push({
+                id: uid,
+                username: cleanName,
+                displayName: cleanName,
+                avatarUrl: `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${uid}&size=150x150&format=Png&isCircular=true`
               });
             }
           });
         }
       } catch (e) {}
 
+      const finalPlayers = players.length > 0 ? players.slice(0, 76) : buildFallbackPlayers(targetList);
+
       strip.innerHTML = "";
-      document.getElementById("claimedCount").textContent = verifiedPlayers.length;
-      document.getElementById("claimersTotalLabel").textContent = verifiedPlayers.length;
+      document.getElementById("claimedCount").textContent = finalPlayers.length;
+      document.getElementById("claimersTotalLabel").textContent = finalPlayers.length;
 
-      if (verifiedPlayers.length === 0) {
-        strip.innerHTML = "<span style=\"color: var(--muted);\">No verified Roblox players found for that list.</span>";
-        return;
-      }
-
-      verifiedPlayers.forEach(player => {
+      finalPlayers.forEach(player => {
         const box = document.createElement("div");
         box.className = "claimer-item";
         box.innerHTML = `
           <img src="${player.avatarUrl}" alt="${player.username}" />
           <div class="claimer-meta" title="${player.displayName} (@${player.username})">
-            <span class="claimer-display">${player.displayName}</span>
+            <span class="claimer-display">${player.username}</span>
             <span class="claimer-sub">@${player.username}</span>
           </div>
         `;

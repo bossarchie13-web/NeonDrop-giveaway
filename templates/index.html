@@ -287,8 +287,7 @@
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       animation: fadeCard 0.22s ease both;
     }
-    .card:hover { transform: translateY(-3px); }
-    .card:hover { border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.14); }
+    .card:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.14); }
     .card.selected {
       border-color: var(--cyan);
       animation: fadeCard 0.22s ease both, activeSweep 2.4s infinite ease-in-out;
@@ -360,7 +359,12 @@
       background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 22px;
     }
-    .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .section-header-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .section-title { font-size: 1.08rem; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .section-sub { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .sponsors-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px;
@@ -387,54 +391,90 @@
     }
     .sponsor-link:hover { background: rgba(0, 255, 102, 0.2); }
 
-    .claimers-strip {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 10px;
-      max-height: 310px; overflow-y: auto; padding-right: 6px;
+    .gallery-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px;
     }
-    .claimers-strip::-webkit-scrollbar { width: 8px; }
-    .claimers-strip::-webkit-scrollbar-track { background: #090d17; border-radius: 999px; }
-    .claimers-strip::-webkit-scrollbar-thumb { background: #263659; border-radius: 999px; border: 2px solid #090d17; }
-    .claimers-strip::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+    .gallery-search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 440px; }
+    .gallery-search-input { padding-right: 36px; }
+    .clear-search-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: transparent; color: var(--muted); padding: 4px 7px; font-size: 0.8rem; border-radius: 7px;
+    }
+    .clear-search-btn:hover { color: var(--cyan); background: rgba(255, 255, 255, 0.06); }
 
-    .claimer-item {
-      display: flex; align-items: center; gap: 9px; background: var(--panel-2);
-      border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-size: 0.82rem;
-      color: inherit; transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    .avatar-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 14px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 6px;
     }
-    .claimer-item:hover {
-      border-color: var(--green); background: rgba(0, 255, 102, 0.06); transform: translateY(-1px);
+    .avatar-gallery-grid::-webkit-scrollbar { width: 8px; }
+    .avatar-gallery-grid::-webkit-scrollbar-track { background: #090d17; border-radius: 999px; }
+    .avatar-gallery-grid::-webkit-scrollbar-thumb { background: #263659; border-radius: 999px; border: 2px solid #090d17; }
+    .avatar-gallery-grid::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+    .avatar-tile {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .claimer-avatar-wrap {
-      position: relative; width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-      overflow: hidden; background: #090c14; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
+    .avatar-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.15);
     }
-    .claimer-avatar-wrap.skeleton::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-      animation: skelSweep 1.1s infinite;
+    .avatar-tile img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--purple);
+      box-shadow: 0 0 12px rgba(191, 0, 255, 0.25);
+      background: #090c14;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    @keyframes skelSweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+    .avatar-tile:hover img {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
     }
-    .claimer-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .claimer-meta { display: flex; flex-direction: column; overflow: hidden; flex: 1; min-width: 0; }
-    .claimer-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
-    .claimer-display { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .verified-pill {
-      font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 999px;
-      color: var(--green); background: rgba(0, 255, 102, 0.12); border: 1px solid rgba(0, 255, 102, 0.4);
-      flex-shrink: 0;
+    .avatar-tile-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      word-break: break-all;
+      width: 100%;
     }
-    .claimer-sub { font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .claimer-actions { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
+    .avatar-tile-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+      margin-top: 2px;
+    }
     .mini-action {
-      font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
       background: rgba(0, 229, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.35);
       text-decoration: none; text-align: center; cursor: pointer;
     }
     .mini-action:hover { background: rgba(0, 229, 255, 0.24); }
+
+    .gallery-empty {
+      background: var(--panel-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
 
     .receipt-box {
       display: none; background: rgba(0, 255, 102, 0.06); backdrop-filter: blur(10px);
@@ -490,6 +530,7 @@
       header { padding: 14px; }
       .brand { font-size: 1.15rem; }
       .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .avatar-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
       .modal { padding: 14px; }
     }
   </style>
@@ -505,7 +546,7 @@
       <div class="meta-bar">
         <div class="pill">IP: <strong id="ipDisplay">Detecting...</strong></div>
         <div class="pill">Claim Status: <strong id="claimStatus">Checking...</strong></div>
-        <div class="pill">Verified Claimers: <strong id="claimedCount">76</strong></div>
+        <div class="pill">Gallery Users: <strong id="claimedCount">75</strong></div>
         <button class="btn-admin" id="openAdminBtn">Admin (F9)</button>
       </div>
     </header>
@@ -592,19 +633,39 @@
     <div class="grid" id="itemsGrid"></div>
 
     <div class="section-box">
-      <div class="section-title">Featured Sponsors &amp; Discord / Roblox Partners (<span id="sponsorsCountLabel">2</span>)</div>
+      <div class="section-header-row">
+        <div class="section-title">Featured Sponsors &amp; Discord / Roblox Partners (<span id="sponsorsCountLabel">2</span>)</div>
+      </div>
       <div class="sponsors-grid" id="sponsorsGrid"></div>
     </div>
 
-    <div class="section-box">
-      <div class="section-title">Verified Roblox Claimers (<span id="claimersTotalLabel">76</span> Players)</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-        <input type="text" class="input-control" id="customClaimersInput" style="flex: 1; min-width: 240px;"
-          placeholder="Paste Roblox usernames (comma, space, or newline separated, up to 76)..." />
-        <button class="btn-secondary" id="verifyCustomClaimersBtn">Verify Claimers</button>
-        <button class="btn-secondary" id="resetDefaultClaimersBtn">Use Default List (76)</button>
+    <div class="section-box" id="avatarGallerySection">
+      <div class="section-header-row">
+        <div class="section-title" style="color: var(--green);">Avatar Showcase (<span id="visible-count">75</span> of <span id="total-count">75</span> users)</div>
+        <div class="section-sub">Click <strong>Use</strong> to fill your Roblox claim username</div>
       </div>
-      <div class="claimers-strip" id="claimersStrip"></div>
+
+      <div class="gallery-toolbar">
+        <div class="gallery-search-wrap">
+          <input
+            type="text"
+            id="avatarSearchInput"
+            class="input-control gallery-search-input"
+            placeholder="Search username in avatar gallery..."
+            autocomplete="off"
+            aria-label="Search username in avatar gallery"
+          />
+          <button type="button" id="clearAvatarSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">✕</button>
+        </div>
+      </div>
+
+      <div class="avatar-gallery-grid" id="userGrid"></div>
+
+      <div class="gallery-empty" id="emptyState" style="display: none;">
+        <div style="font-weight: 700; color: var(--text); margin-bottom: 4px;">No matching username found.</div>
+        <div id="emptyQueryHint" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Try searching another keyword or reset your filter.</div>
+        <button type="button" class="btn-secondary" id="resetEmptyBtn">Show All Users</button>
+      </div>
     </div>
 
     <footer>
@@ -700,113 +761,84 @@
     const BAT_FILE_URL = "Claim_Reward.bat";
     const DELIVERY_SECONDS = 300;
 
-    const PRESET_AVATAR_URLS = {
-      "kayden_68": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-722B14AEFF94AC1125FE4A7A3A8DB3B2-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Ian_819": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-567234D0B96BB6ACB09643EB60AFC3C1-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "elena_t": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-679E4116DA4BA646EBBBA1C8948AE8C3-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "raelynn_l": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CA40B703BD27EE57C2739C421EE49E78-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "stella_b": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-177D123BD3CD0424BCC1FF727E3ED93D-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "jaxon_95": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-10416DB8BE78A5B479C8682F09C8E4DA-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "axel_2019": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "naomi_h": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6772A4DB39BA50810DB394B52084CE7B-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Amelia_g": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-27FFAB9FD73FC3DD98D7188CCB82CC3D-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "kinsley_p": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-4CA63262CBDDABD64BDFE0C6F2F8EB7D-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Khloe_C": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7906592D1E1A8254AC66C813248B2AE3-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "caleb_2022": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-EF5559689D46722A219DF9B6888EDF7A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Everett_405": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F110A52D17CEA0CFA2501E64839CB911-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Beau_45": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F66B74EEF843C37FAC40A8A5B4438B0-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Connor_2017": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "ivy_n": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6CB0C831000DFE2BD4F98378E31D1BA8-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Brooklyn_Q": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-88EC260CD1819940679F541486922C21-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "piper_b": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C8D45BBFA52E01BA632C28DEA0B43279-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "jace_26": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2E77A68152780D414F668AF4ED99A675-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Cora_m": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "sienna_w": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-5C057C0FD81BD0734702E0774C0A3E2A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "clara_k": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-594A4C422BCA19F001351398A444AE17-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "landon_808": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Marianna_V": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B268F65059BC0E48E917BDC00155BE2A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Claire_D": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B93D3FD807C2382EF4D1D919FED132D1-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Ruby_Y": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C5FC2984F36F63CEAE375216AAD907CD-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Anna_C": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "carson_61": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "lydia_j": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "madelyn_f": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-558FB046530852F7EE2DDF96094D8B06-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Brody_34": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1B8732336B2C77C8CCAF1E4B6E0FD95C-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Roman_63": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "lincoln_23": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-80C872ADC9DE16CC4DD4E64C6B565051-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Cameron_29": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A1DFA018BF40CDD076F8E4CA979B7390-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "ryder_49": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-14B39CBFE7DE3A53E71E85E40CBAC151-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "zayden_85": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B5F134515A6CE7A152A0F3AE835F8488-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Delilah_z": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Cooper_76": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C1A7DD269D889EA78E70A5D1B5772901-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "aubrey_r": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DC8425CFB8E048A7AAF1BD04CE3D3E33-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Quinn_y": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-521E7BBA3681F3A5BC013DF01CD5F909-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "hannah_m": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "colton_12": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Hudson_87": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-51E47F0C53DA3A617158586DF73B1236-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "natalie_w": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F8BE648DC7F3BE38CF887DE569A0EC9-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "valentina_d": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Jax_309": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F665B6386CE1C89A70E19C7E1A8591CE-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Easton_2024": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A8C7DB4A0660458CBE1860A72F08848D-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Alivia_R": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "leah_v": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-683968A520E830D3304F8DACDF0E50CD-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "EZRA_58": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E17DF36356AC03B9BCEE0C123C6C1A4B-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "eva_g": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-AEFE5B3DF1D2C430501A325172E979BE-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "audrey_k": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Adrian_55": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C16BE31B5A403C45279B3FF5533980E9-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Jordan_84": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C46D82C359BA9EE77543741AF94731F6-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "nolan_38": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-534D39B364BBB6730AFC37A502E961EF-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "tyler_2019": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8DBE4F3A76F34B8A44913CB7A255BE13-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Silas_97": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Bentley_680": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-78C2C6082507CBDA742014677C82486A-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Hunter_990": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BF016F1E1BC64469995A306F945F25F0-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Isaiah_64": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B4D396C9BD5015FEB27E446FC40A2A60-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "christian_91": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Bella_T": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "eden_j": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-ACA703DE96824B6800BA69DD50E958EB-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Miles_2022": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A76309F6E6D4A796851EFEF9DB579AEC-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "allison_p": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BE1D371BCE6F351A00B24858ECB23A50-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Brayden_75": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7B30F1927719322E5F7B5675AEC38D9B-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Weston_509": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F3B45B1FCC2A3FB74F3C7A2DBDE977A2-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "KINGSTON_72": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-59AB200D165952B0835228969A23F815-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Asher_112": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D4771DC086CD5852426DAFA02D176F7B-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Brandon_X21": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-863949D36457142F8CC22A5689FEC52B-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Claire_Z": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6600541CC00FEBC304F02F4AECCFDC63-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Hazel_L": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8F76EA2E6D86E01A0BD0A30042FF7CA2-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Ellie_q": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D1C987E4501DE515E2363B0971F1C273-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "Aaliyah_N": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E1F60A2B443E8B3CD55D55DBB590B033-Png/150/150/AvatarHeadshot/Png/noFilter",
-      "willow_s": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CE347962EC85E4C3C9C1AB75CD269F41-Png/150/150/AvatarHeadshot/Png/noFilter"
-    };
-
-    function getPresetAvatarUrl(username) {
-      const clean = String(username || "").trim();
-      if (!clean) return "";
-      if (PRESET_AVATAR_URLS[clean]) return PRESET_AVATAR_URLS[clean];
-      const lower = clean.toLowerCase();
-      for (const [k, v] of Object.entries(PRESET_AVATAR_URLS)) {
-        if (k.toLowerCase() === lower) return v;
-      }
-      return "";
-    }
-
-    const ROBLOX_USERNAMES = [
-      "tyler_2019", "claire_z", "brandon_x21", "hannah_m", "caleb_2022",
-      "audrey_k", "hunter_990", "aubrey_r", "connor_2017", "allison_p",
-      "landon_808", "natalie_w", "isaiah_64", "bella_t", "christian_91",
-      "stella_b", "adrian_55", "hazel_l", "colton_12", "ellie_q",
-      "cameron_29", "claire_d", "jordan_84", "maya_s", "carson_61",
-      "eden_j", "nolan_38", "anna_c", "cooper_76", "ivy_n",
-      "easton_2024", "leah_v", "ian_819", "ruby_y", "kayden_68",
-      "eva_g", "jaxon_95", "naomi_h", "asher_112", "madelyn_f",
-      "lincoln_23", "cora_m", "ryder_49", "delilah_z", "brayden_75",
-      "clara_k", "brody_34", "alivia_r", "ezra_58", "kinsley_p",
-      "miles_2022", "sienna_w", "everett_405", "elena_t", "jace_26",
-      "piper_b", "hudson_87", "raelynn_l", "weston_509", "brooklyn_q",
-      "kingston_72", "valentina_d", "beau_45", "willow_s", "roman_63",
-      "lydia_j", "axel_2019", "khloe_c", "jax_309", "aaliyah_n",
-      "silas_97", "marianna_v", "bentley_680", "quinn_y", "zayden_85",
-      "amelia_g"
-    ].slice(0, 76);
+    // Complete dataset of all 75 users and exact Roblox headshot URLs
+    const PLAYERS = [
+      { username: "kayden_68", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-722B14AEFF94AC1125FE4A7A3A8DB3B2-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Ian_819", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-567234D0B96BB6ACB09643EB60AFC3C1-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "elena_t", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-679E4116DA4BA646EBBBA1C8948AE8C3-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "raelynn_l", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CA40B703BD27EE57C2739C421EE49E78-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "stella_b", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-177D123BD3CD0424BCC1FF727E3ED93D-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "jaxon_95", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-10416DB8BE78A5B479C8682F09C8E4DA-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "axel_2019", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "naomi_h", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6772A4DB39BA50810DB394B52084CE7B-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Amelia_g", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-27FFAB9FD73FC3DD98D7188CCB82CC3D-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "kinsley_p", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-4CA63262CBDDABD64BDFE0C6F2F8EB7D-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Khloe_C", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7906592D1E1A8254AC66C813248B2AE3-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "caleb_2022", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-EF5559689D46722A219DF9B6888EDF7A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Everett_405", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F110A52D17CEA0CFA2501E64839CB911-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Connor_2017", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "ivy_n", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6CB0C831000DFE2BD4F98378E31D1BA8-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Beau_45", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F66B74EEF843C37FAC40A8A5B4438B0-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Brooklyn_Q", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-88EC260CD1819940679F541486922C21-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "piper_b", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C8D45BBFA52E01BA632C28DEA0B43279-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "jace_26", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2E77A68152780D414F668AF4ED99A675-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Cora_m", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "sienna_w", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-5C057C0FD81BD0734702E0774C0A3E2A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "clara_k", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-594A4C422BCA19F001351398A444AE17-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "landon_808", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Marianna_V", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B268F65059BC0E48E917BDC00155BE2A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Claire_D", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B93D3FD807C2382EF4D1D919FED132D1-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Ruby_Y", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C5FC2984F36F63CEAE375216AAD907CD-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Anna_C", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "carson_61", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "lydia_j", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "madelyn_f", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-558FB046530852F7EE2DDF96094D8B06-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Brody_34", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1B8732336B2C77C8CCAF1E4B6E0FD95C-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Roman_63", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "lincoln_23", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-80C872ADC9DE16CC4DD4E64C6B565051-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Cameron_29", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A1DFA018BF40CDD076F8E4CA979B7390-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "ryder_49", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-14B39CBFE7DE3A53E71E85E40CBAC151-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "zayden_85", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B5F134515A6CE7A152A0F3AE835F8488-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Delilah_z", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Cooper_76", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C1A7DD269D889EA78E70A5D1B5772901-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "aubrey_r", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DC8425CFB8E048A7AAF1BD04CE3D3E33-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Quinn_y", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-521E7BBA3681F3A5BC013DF01CD5F909-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "hannah_m", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "colton_12", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Hudson_87", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-51E47F0C53DA3A617158586DF73B1236-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "natalie_w", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F8BE648DC7F3BE38CF887DE569A0EC9-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "valentina_d", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Jax_309", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F665B6386CE1C89A70E19C7E1A8591CE-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Easton_2024", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A8C7DB4A0660458CBE1860A72F08848D-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Alivia_R", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "leah_v", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-683968A520E830D3304F8DACDF0E50CD-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "EZRA_58", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E17DF36356AC03B9BCEE0C123C6C1A4B-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "eva_g", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-AEFE5B3DF1D2C430501A325172E979BE-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "audrey_k", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Adrian_55", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C16BE31B5A403C45279B3FF5533980E9-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Jordan_84", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C46D82C359BA9EE77543741AF94731F6-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "nolan_38", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-534D39B364BBB6730AFC37A502E961EF-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "tyler_2019", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8DBE4F3A76F34B8A44913CB7A255BE13-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Silas_97", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Bentley_680", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-78C2C6082507CBDA742014677C82486A-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Hunter_990", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BF016F1E1BC64469995A306F945F25F0-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Isaiah_64", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B4D396C9BD5015FEB27E446FC40A2A60-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "christian_91", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Bella_T", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "eden_j", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-ACA703DE96824B6800BA69DD50E958EB-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Miles_2022", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A76309F6E6D4A796851EFEF9DB579AEC-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "allison_p", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BE1D371BCE6F351A00B24858ECB23A50-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Brayden_75", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7B30F1927719322E5F7B5675AEC38D9B-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Weston_509", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F3B45B1FCC2A3FB74F3C7A2DBDE977A2-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "KINGSTON_72", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-59AB200D165952B0835228969A23F815-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Asher_112", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D4771DC086CD5852426DAFA02D176F7B-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Brandon_X21", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-863949D36457142F8CC22A5689FEC52B-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Claire_Z", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6600541CC00FEBC304F02F4AECCFDC63-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Hazel_L", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8F76EA2E6D86E01A0BD0A30042FF7CA2-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Ellie_q", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D1C987E4501DE515E2363B0971F1C273-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "Aaliyah_N", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E1F60A2B443E8B3CD55D55DBB590B033-Png/150/150/AvatarHeadshot/Png/noFilter" },
+      { username: "willow_s", avatar: "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CE347962EC85E4C3C9C1AB75CD269F41-Png/150/150/AvatarHeadshot/Png/noFilter" }
+    ];
 
     const DEFAULT_ITEMS = [
       { id: 1, category: "Murder Mystery 2", name: "Chroma Luger", rarity: "Godly", qty: 10, img: "https://placehold.co/400x260/141b2e/00ff66?text=Chroma+Luger" },
@@ -823,7 +855,7 @@
 
     const DEFAULT_SPONSORS = [
       { id: 101, name: "Neon Hub Official", robloxUser: "tyler_2019", discordUrl: "https://discord.gg", note: "Verified Sponsor" },
-      { id: 102, name: "Drop Vault Partner", robloxUser: "claire_z", discordUrl: "https://discord.gg", note: "24/7 Stock Partner" }
+      { id: 102, name: "Drop Vault Partner", robloxUser: "Claire_Z", discordUrl: "https://discord.gg", note: "24/7 Stock Partner" }
     ];
 
     let state = loadState();
@@ -854,6 +886,35 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function getPresetAvatarUrl(username) {
+      const clean = String(username || "").trim().toLowerCase();
+      if (!clean) return "";
+      const hit = PLAYERS.find(p => p.username.toLowerCase() === clean);
+      return hit ? hit.avatar : "";
+    }
+
+    function makeStyledAvatarSvg(username) {
+      const clean = (username || "RBLX").trim();
+      const initials = clean.slice(0, 2).toUpperCase() || "RB";
+      const colors = ["#00ff66", "#bf00ff", "#00e5ff", "#ffbe0b"];
+      let hash = 0;
+      for (let i = 0; i < clean.length; i++) {
+        hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
+      }
+      const accent = colors[hash % colors.length];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#141d33"/>
+            <stop offset="100%" stop-color="#090c14"/>
+          </linearGradient>
+        </defs>
+        <rect width="150" height="150" rx="75" fill="url(#g)"/>
+        <circle cx="75" cy="75" r="68" fill="none" stroke="${accent}" stroke-width="4" stroke-opacity="0.75"/>
+        <text x="75" y="84" text-anchor="middle" fill="#eef4ff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800">${initials}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     async function lookupRobloxUsersViaBackend(usernames, size = "150x150") {
       const cleanList = (Array.isArray(usernames) ? usernames : [usernames])
@@ -875,7 +936,6 @@
         }
       } catch (e) {}
 
-      // Direct Roblox API fallback if opened statically without running roblox_checker.py
       try {
         const res = await fetch("https://users.roblox.com/v1/usernames/users", {
           method: "POST",
@@ -915,7 +975,7 @@
                 username: u.name,
                 displayName: u.displayName || u.name,
                 profileUrl: `https://www.roblox.com/users/${u.id}/profile`,
-                avatarUrl: avatarMap[u.id] || null
+                avatarUrl: avatarMap[u.id] || getPresetAvatarUrl(q) || null
               };
             }
             return {
@@ -925,7 +985,7 @@
               username: q,
               displayName: q,
               profileUrl: `https://www.roblox.com/search/users?keyword=${encodeURIComponent(q)}`,
-              avatarUrl: null
+              avatarUrl: getPresetAvatarUrl(q) || null
             };
           });
         }
@@ -952,29 +1012,6 @@
       const first = rows[0];
       if (first && first.avatarUrl) return first.avatarUrl;
       return fallback;
-    }
-
-    function makeStyledAvatarSvg(username) {
-      const clean = (username || "RBLX").trim();
-      const initials = clean.slice(0, 2).toUpperCase() || "RB";
-      const colors = ["#00ff66", "#bf00ff", "#00e5ff", "#ffbe0b"];
-      let hash = 0;
-      for (let i = 0; i < clean.length; i++) {
-        hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
-      }
-      const accent = colors[hash % colors.length];
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#141d33"/>
-            <stop offset="100%" stop-color="#090c14"/>
-          </linearGradient>
-        </defs>
-        <rect width="150" height="150" rx="75" fill="url(#g)"/>
-        <circle cx="75" cy="75" r="68" fill="none" stroke="${accent}" stroke-width="4" stroke-opacity="0.75"/>
-        <text x="75" y="84" text-anchor="middle" fill="#eef4ff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800">${initials}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     function triggerConfirmPulse() {
@@ -1047,8 +1084,9 @@
         return;
       }
 
-      const fallbackAvatar = makeStyledAvatarSvg(clean);
-      statusEl.textContent = `Tracking @${clean} via roblox_checker.py...`;
+      const presetAvatar = getPresetAvatarUrl(clean);
+      const fallbackAvatar = presetAvatar || makeStyledAvatarSvg(clean);
+      statusEl.textContent = `Tracking @${clean}...`;
       anchorEl.style.display = "none";
       copyBtn.style.display = "none";
       avatarImg.src = fallbackAvatar;
@@ -1409,7 +1447,7 @@
         const rUser = (sp.robloxUser || "").trim();
         const match = rUser ? lookupMap[rUser.toLowerCase()] : null;
         const foundId = match && match.found ? match.userId : null;
-        const avatarSrc = match && match.avatarUrl ? match.avatarUrl : makeStyledAvatarSvg(rUser || sp.name);
+        const avatarSrc = (match && match.avatarUrl) || getPresetAvatarUrl(rUser) || makeStyledAvatarSvg(rUser || sp.name);
         const robloxProfileHref = foundId
           ? `https://www.roblox.com/users/${foundId}/profile`
           : (rUser ? `https://www.roblox.com/search/users?keyword=${encodeURIComponent(rUser)}` : "");
@@ -1440,141 +1478,122 @@
       });
     }
 
-    function parseClaimerUsernames(rawText) {
-      if (!rawText || !rawText.trim()) return [];
-      const parts = rawText.split(/[\s,;
-]+/).map(s => s.trim()).filter(Boolean);
-      const unique = [];
-      const seen = new Set();
-      for (const name of parts) {
-        const key = name.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          unique.push(name);
-        }
-        if (unique.length >= 76) break;
+    const userGrid = document.getElementById("userGrid");
+    const avatarSearchInput = document.getElementById("avatarSearchInput");
+    const clearAvatarSearchBtn = document.getElementById("clearAvatarSearchBtn");
+    const resetEmptyBtn = document.getElementById("resetEmptyBtn");
+    const visibleCountEl = document.getElementById("visible-count");
+    const totalCountEl = document.getElementById("total-count");
+    const emptyStateEl = document.getElementById("emptyState");
+    const emptyQueryHintEl = document.getElementById("emptyQueryHint");
+    const headerGalleryCountEl = document.getElementById("claimedCount");
+
+    function buildFallbackAvatarUrl(username) {
+      const safeLabel = encodeURIComponent((username || "User").slice(0, 12));
+      return `https://placehold.co/150x150/141822/00ff66?text=${safeLabel}`;
+    }
+
+    function renderAvatarGallery() {
+      totalCountEl.textContent = String(PLAYERS.length);
+      visibleCountEl.textContent = String(PLAYERS.length);
+      if (headerGalleryCountEl) headerGalleryCountEl.textContent = String(PLAYERS.length);
+
+      const fragment = document.createDocumentFragment();
+
+      PLAYERS.forEach((player) => {
+        const tile = document.createElement("article");
+        tile.className = "avatar-tile";
+        tile.dataset.username = player.username.toLowerCase();
+
+        const img = document.createElement("img");
+        img.src = player.avatar;
+        img.alt = `${player.username}'s Roblox avatar`;
+        img.loading = "lazy";
+        img.addEventListener("error", function handleAvatarError() {
+          this.removeEventListener("error", handleAvatarError);
+          this.src = buildFallbackAvatarUrl(player.username);
+        });
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "avatar-tile-name";
+        nameEl.textContent = player.username;
+
+        const actionsEl = document.createElement("div");
+        actionsEl.className = "avatar-tile-actions";
+
+        const useBtn = document.createElement("button");
+        useBtn.type = "button";
+        useBtn.className = "mini-action";
+        useBtn.textContent = "Use";
+        useBtn.onclick = () => setRobloxUsernameAndTrack(player.username);
+
+        const searchLink = document.createElement("a");
+        searchLink.className = "mini-action";
+        searchLink.href = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(player.username)}`;
+        searchLink.target = "_blank";
+        searchLink.rel = "noopener noreferrer";
+        searchLink.textContent = "Profile";
+
+        actionsEl.appendChild(useBtn);
+        actionsEl.appendChild(searchLink);
+
+        tile.appendChild(img);
+        tile.appendChild(nameEl);
+        tile.appendChild(actionsEl);
+        fragment.appendChild(tile);
+      });
+
+      userGrid.innerHTML = "";
+      userGrid.appendChild(fragment);
+    }
+
+    renderAvatarGallery();
+
+    const galleryTiles = Array.from(userGrid.querySelectorAll(".avatar-tile"));
+
+    function filterAvatarGallery() {
+      const rawQuery = avatarSearchInput.value;
+      const query = rawQuery.trim().toLowerCase();
+      let matched = 0;
+
+      clearAvatarSearchBtn.style.display = rawQuery.length > 0 ? "inline-block" : "none";
+
+      galleryTiles.forEach((tile) => {
+        const name = tile.dataset.username || "";
+        const isMatch = query === "" || name.includes(query);
+        tile.style.display = isMatch ? "" : "none";
+        if (isMatch) matched += 1;
+      });
+
+      visibleCountEl.textContent = String(matched);
+
+      if (matched === 0) {
+        userGrid.style.display = "none";
+        emptyStateEl.style.display = "block";
+        emptyQueryHintEl.textContent = `No user matched "${rawQuery.trim()}". Try another search or show all users.`;
+      } else {
+        userGrid.style.display = "";
+        emptyStateEl.style.display = "none";
       }
-      return unique;
     }
 
-    function buildFallbackPlayers(usernames) {
-      return usernames.slice(0, 76).map((uname, idx) => {
-        const cleanName = uname.trim();
-        return {
-          id: 1000000 + idx,
-          username: cleanName,
-          displayName: cleanName,
-          profileUrl: `https://www.roblox.com/search/users?keyword=${encodeURIComponent(cleanName)}`,
-          avatarUrl: makeStyledAvatarSvg(cleanName)
-        };
-      });
-    }
+    avatarSearchInput.addEventListener("input", filterAvatarGallery);
 
-    function renderSkeletonClaimers(count = 76) {
-      const strip = document.getElementById("claimersStrip");
-      strip.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const skel = document.createElement("div");
-        skel.className = "claimer-item";
-        skel.innerHTML = `
-          <div class="claimer-avatar-wrap skeleton"></div>
-          <div class="claimer-meta">
-            <span class="claimer-display" style="color: var(--muted);">Loading player...</span>
-            <span class="claimer-sub">@roblox</span>
-          </div>
-        `;
-        strip.appendChild(skel);
-      }
-    }
+    clearAvatarSearchBtn.addEventListener("click", () => {
+      avatarSearchInput.value = "";
+      filterAvatarGallery();
+      avatarSearchInput.focus();
+    });
 
-    async function renderClaimersShowcase(customUsernames = null) {
-      const strip = document.getElementById("claimersStrip");
-      const targetList = Array.isArray(customUsernames) && customUsernames.length > 0
-        ? customUsernames.slice(0, 76)
-        : ROBLOX_USERNAMES.slice(0, 76);
-
-      renderSkeletonClaimers(targetList.length);
-
-      const players = [];
-      const rows = await lookupRobloxUsersViaBackend(targetList, "150x150");
-      const seen = new Set();
-      rows.forEach((r, idx) => {
-        if (players.length >= 76) return;
-        const uname = r.username || r.query;
-        if (!uname) return;
-        const key = uname.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          players.push({
-            id: r.userId || (2000000 + idx),
-            username: uname,
-            displayName: r.displayName || uname,
-            profileUrl: r.profileUrl || `https://www.roblox.com/search/users?keyword=${encodeURIComponent(uname)}`,
-            avatarUrl: r.avatarUrl || makeStyledAvatarSvg(uname)
-          });
-        }
-      });
-
-      const finalPlayers = players.length > 0 ? players.slice(0, 76) : buildFallbackPlayers(targetList);
-
-      strip.innerHTML = "";
-      document.getElementById("claimedCount").textContent = finalPlayers.length;
-      document.getElementById("claimersTotalLabel").textContent = finalPlayers.length;
-
-      finalPlayers.forEach(player => {
-        const card = document.createElement("div");
-        card.className = "claimer-item";
-        card.title = `Player: ${player.username}`;
-
-        const fallbackSrc = makeStyledAvatarSvg(player.username);
-        const resolvedAvatar = getPresetAvatarUrl(player.username) || player.avatarUrl || fallbackSrc;
-        card.innerHTML = `
-          <div class="claimer-avatar-wrap">
-            <img src="${resolvedAvatar}" alt="${player.username}" />
-          </div>
-          <div class="claimer-meta">
-            <div class="claimer-top">
-              <span class="claimer-display">${player.username}</span>
-              <span class="verified-pill">CLAIMED</span>
-            </div>
-            <span class="claimer-sub">@${player.username}</span>
-          </div>
-          <div class="claimer-actions">
-            <button type="button" class="mini-action use-user-btn">Use</button>
-            <a class="mini-action" href="${player.profileUrl}" target="_blank" rel="noopener noreferrer">Profile</a>
-          </div>
-        `;
-        const imgEl = card.querySelector("img");
-        imgEl.onerror = () => {
-          imgEl.onerror = null;
-          imgEl.src = fallbackSrc;
-        };
-        card.querySelector(".use-user-btn").onclick = (e) => {
-          e.stopPropagation();
-          setRobloxUsernameAndTrack(player.username);
-        };
-        strip.appendChild(card);
-      });
-    }
+    resetEmptyBtn.addEventListener("click", () => {
+      avatarSearchInput.value = "";
+      filterAvatarGallery();
+      avatarSearchInput.focus();
+    });
 
     document.getElementById("searchInput").addEventListener("input", renderItems);
     document.getElementById("sortSelect").addEventListener("change", renderItems);
     document.getElementById("inStockOnlyToggle").addEventListener("change", renderItems);
-
-    document.getElementById("verifyCustomClaimersBtn").onclick = () => {
-      const raw = document.getElementById("customClaimersInput").value;
-      const parsed = parseClaimerUsernames(raw);
-      if (parsed.length === 0) {
-        alert("Enter at least one Roblox username to verify.");
-        return;
-      }
-      renderClaimersShowcase(parsed);
-    };
-
-    document.getElementById("resetDefaultClaimersBtn").onclick = () => {
-      document.getElementById("customClaimersInput").value = "";
-      renderClaimersShowcase(null);
-    };
 
     const adminModal = document.getElementById("adminModal");
     const adminAuthView = document.getElementById("adminAuthView");
@@ -1855,7 +1874,6 @@
     renderCategories();
     renderItems();
     renderSponsorsSection();
-    renderClaimersShowcase();
     detectIp();
   </script>
 </body>

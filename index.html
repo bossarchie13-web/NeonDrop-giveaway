@@ -86,6 +86,13 @@
       50% { transform: scale(1.3); opacity: 0.55; }
     }
 
+    @keyframes pulseConfirm {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.55); border-color: var(--green); }
+      70% { box-shadow: 0 0 0 12px rgba(0, 255, 102, 0); border-color: var(--green); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+    }
+    .pulse-confirm { animation: pulseConfirm 1.1s ease-out 2; }
+
     .meta-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--muted); }
     .pill {
       padding: 6px 12px; border-radius: 999px; background: var(--panel-2);
@@ -116,6 +123,11 @@
     .btn-claim:hover:not(:disabled)::after { left: 150%; }
     .btn-claim:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-claim:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card.rarity-godly .btn-claim:not(:disabled) { background: linear-gradient(135deg, #00ff66, #4dffb8); }
+    .card.rarity-ancient .btn-claim:not(:disabled) { background: linear-gradient(135deg, #bf00ff, #00e5ff); color: #07090f; }
+    .card.rarity-mythic .btn-claim:not(:disabled) { background: linear-gradient(135deg, #00e5ff, #00ff66); }
+    .card.rarity-limited .btn-claim:not(:disabled) { background: linear-gradient(135deg, #ffbe0b, #ff8800); color: #120b00; }
 
     .btn-admin { background: rgba(191, 0, 255, 0.16); color: #f3c4ff; border: 1px solid var(--purple); }
     .btn-admin:hover { background: rgba(191, 0, 255, 0.28); }
@@ -160,7 +172,7 @@
     }
     .tracked-preview { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .tracked-avatar {
-      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
       border: 1px solid var(--green); background: #090c14; flex-shrink: 0; display: none;
     }
     .tracked-box a { color: var(--green); text-decoration: none; font-weight: 700; word-break: break-all; }
@@ -200,6 +212,11 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes activeSweep {
+      0% { box-shadow: 0 0 0 2px var(--cyan), 0 0 18px rgba(0, 229, 255, 0.25); }
+      50% { box-shadow: 0 0 0 2px var(--green), 0 0 22px rgba(0, 255, 102, 0.28); }
+      100% { box-shadow: 0 0 0 2px var(--cyan), 0 0 18px rgba(0, 229, 255, 0.25); }
+    }
     .card {
       position: relative; background: var(--panel); backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border);
@@ -208,19 +225,30 @@
       animation: fadeCard 0.22s ease both;
     }
     .card:hover { transform: translateY(-3px); }
-    .card.selected, .card:hover { border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.14); }
+    .card:hover { border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.14); }
+    .card.selected {
+      border-color: var(--cyan);
+      animation: fadeCard 0.22s ease both, activeSweep 2.4s infinite ease-in-out;
+    }
+    .card.selected::before {
+      content: "SELECTED";
+      position: absolute; top: 8px; left: 8px; z-index: 4;
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.6px;
+      padding: 2px 7px; border-radius: 6px;
+      color: #05110a; background: var(--green);
+    }
 
     .card.rarity-godly { border-color: rgba(0, 255, 102, 0.5); box-shadow: inset 0 0 18px rgba(0, 255, 102, 0.06); }
-    .card.rarity-godly:hover { box-shadow: 0 8px 24px rgba(0, 255, 102, 0.18), inset 0 0 20px rgba(0, 255, 102, 0.08); }
+    .card.rarity-godly:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(0, 255, 102, 0.18), inset 0 0 20px rgba(0, 255, 102, 0.08); }
 
     .card.rarity-ancient { border-color: rgba(191, 0, 255, 0.5); box-shadow: inset 0 0 18px rgba(191, 0, 255, 0.07); }
-    .card.rarity-ancient:hover { box-shadow: 0 8px 24px rgba(191, 0, 255, 0.2), inset 0 0 20px rgba(191, 0, 255, 0.09); }
+    .card.rarity-ancient:hover { border-color: var(--purple); box-shadow: 0 8px 24px rgba(191, 0, 255, 0.2), inset 0 0 20px rgba(191, 0, 255, 0.09); }
 
     .card.rarity-mythic { border-color: rgba(0, 229, 255, 0.5); box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.07); }
-    .card.rarity-mythic:hover { box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2), inset 0 0 20px rgba(0, 229, 255, 0.09); }
+    .card.rarity-mythic:hover { border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2), inset 0 0 20px rgba(0, 229, 255, 0.09); }
 
     .card.rarity-limited { border-color: rgba(255, 190, 11, 0.55); box-shadow: inset 0 0 18px rgba(255, 190, 11, 0.07); }
-    .card.rarity-limited:hover { box-shadow: 0 8px 24px rgba(255, 190, 11, 0.2), inset 0 0 20px rgba(255, 190, 11, 0.09); }
+    .card.rarity-limited:hover { border-color: var(--amber); box-shadow: 0 8px 24px rgba(255, 190, 11, 0.2), inset 0 0 20px rgba(255, 190, 11, 0.09); }
 
     .thumb-wrap {
       position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
@@ -271,8 +299,33 @@
     }
     .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; color: var(--cyan); font-variant-numeric: tabular-nums; }
 
+    .sponsors-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px;
+    }
+    .sponsor-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .sponsor-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+    .sponsor-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .sponsor-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--cyan); background: #090c14;
+    }
+    .sponsor-info { display: flex; flex-direction: column; min-width: 0; }
+    .sponsor-name { font-size: 0.9rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sponsor-sub { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sponsor-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .sponsor-link {
+      font-size: 0.72rem; font-weight: 700; color: var(--green); text-decoration: none;
+      padding: 4px 8px; border-radius: 7px; background: rgba(0, 255, 102, 0.1);
+      border: 1px solid rgba(0, 255, 102, 0.35); text-align: center;
+    }
+    .sponsor-link:hover { background: rgba(0, 255, 102, 0.2); }
+
     .claimers-strip {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 10px;
       max-height: 310px; overflow-y: auto; padding-right: 6px;
     }
     .claimers-strip::-webkit-scrollbar { width: 8px; }
@@ -283,7 +336,7 @@
     .claimer-item {
       display: flex; align-items: center; gap: 9px; background: var(--panel-2);
       border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-size: 0.82rem;
-      text-decoration: none; color: inherit; transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+      color: inherit; transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
     }
     .claimer-item:hover {
       border-color: var(--green); background: rgba(0, 255, 102, 0.06); transform: translateY(-1px);
@@ -312,6 +365,13 @@
       flex-shrink: 0;
     }
     .claimer-sub { font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .claimer-actions { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
+    .mini-action {
+      font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: rgba(0, 229, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.35);
+      text-decoration: none; text-align: center; cursor: pointer;
+    }
+    .mini-action:hover { background: rgba(0, 229, 255, 0.24); }
 
     .receipt-box {
       display: none; background: rgba(0, 255, 102, 0.06); backdrop-filter: blur(10px);
@@ -324,6 +384,11 @@
       color: var(--amber); background: rgba(255, 190, 11, 0.12); border: 1px solid var(--amber);
       font-variant-numeric: tabular-nums;
     }
+    .queue-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      color: var(--cyan); background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
     .receipt-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
       margin-top: 10px; font-size: 0.88rem;
@@ -332,6 +397,13 @@
     .receipt-cell small { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 4px; }
     .cell-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
+    footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 14px 18px; border-radius: 12px; background: var(--panel);
+      backdrop-filter: blur(10px); border: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
@@ -339,13 +411,16 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--purple);
-      border-radius: 16px; padding: 20px; width: 100%; max-width: 860px; max-height: 90vh; overflow-y: auto;
+      border-radius: 16px; padding: 20px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto;
+      animation: fadeCard 0.2s ease both;
     }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: middle; }
     th { color: var(--cyan); }
     .stock-edit-input { width: 72px; padding: 5px 8px; font-size: 0.82rem; }
+    .inline-edit-input { padding: 5px 8px; font-size: 0.82rem; min-width: 110px; }
 
     @media (max-width: 600px) {
       body { padding: 12px; }
@@ -406,6 +481,7 @@
       <div class="receipt-header">
         <strong style="color: var(--green); font-size: 1rem;">Claim Submitted — Claim_Reward.bat Downloaded</strong>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="queue-pill" id="queuePositionBadge">Queue #1 • Priority Delivery</span>
           <span class="countdown-pill" id="deliveryCountdown">Admin Join Timer: 05:00 (300s)</span>
           <span style="font-size: 0.82rem; color: var(--cyan);">PS: Admin will join you in 5 minutes (300s) to give the item.</span>
         </div>
@@ -450,6 +526,11 @@
     <div class="grid" id="itemsGrid"></div>
 
     <div class="section-box">
+      <div class="section-title">Featured Sponsors &amp; Discord / Roblox Partners (<span id="sponsorsCountLabel">2</span>)</div>
+      <div class="sponsors-grid" id="sponsorsGrid"></div>
+    </div>
+
+    <div class="section-box">
       <div class="section-title">Verified Roblox Claimers (<span id="claimersTotalLabel">76</span> Players)</div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
         <input type="text" class="input-control" id="customClaimersInput" style="flex: 1; min-width: 240px;"
@@ -459,6 +540,11 @@
       </div>
       <div class="claimers-strip" id="claimersStrip"></div>
     </div>
+
+    <footer>
+      <div><strong>NEON DROP HUB</strong> • Status: <span style="color: var(--green);">ONLINE</span> • Delivery Window: <strong>5 Minutes (300s)</strong></div>
+      <div>Press <strong>F9</strong> to open Admin Dashboard • Manage items, stock, sponsors &amp; IP locks</div>
+    </footer>
   </div>
 
   <!-- Admin Modal -->
@@ -466,7 +552,7 @@
     <div class="modal">
       <div id="adminAuthView">
         <h3 style="margin-bottom: 10px; color: var(--purple);">Admin Login (Shortcut: F9)</h3>
-        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">Enter admin password to manage categories, items, stock, and IP locks.</p>
+        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">Enter admin password to manage categories, items, stock, sponsors, and IP locks.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           <input type="password" id="adminPassInput" placeholder="Admin Password" style="flex: 1; min-width: 180px;" />
           <button class="btn-admin" id="adminLoginBtn">Unlock</button>
@@ -499,17 +585,39 @@
           <input type="text" id="newItemImg" placeholder="Image URL (optional)" />
           <input type="number" id="newItemQty" placeholder="Quantity" value="5" min="1" />
         </div>
-        <button class="btn-claim" style="width: auto; margin-bottom: 18px;" id="addItemBtn">+ Add Item / Category</button>
+        <button class="btn-claim" style="width: auto; margin-bottom: 16px;" id="addItemBtn">+ Add Item / Category</button>
 
         <h4 style="margin-bottom: 6px; color: var(--cyan);">Manage Items &amp; Stock</h4>
+        <div class="admin-toolbar">
+          <button type="button" class="btn-secondary" id="restockPlus5Btn">Restock All (+5)</button>
+          <button type="button" class="btn-secondary" id="restockSet10Btn">Set All Stock = 10</button>
+        </div>
         <table>
           <thead>
-            <tr><th>Item</th><th>Category</th><th>Rarity</th><th>Stock</th><th>Action</th></tr>
+            <tr><th>Item</th><th>Category</th><th>Rarity</th><th>Image URL</th><th>Stock</th><th>Action</th></tr>
           </thead>
           <tbody id="adminItemsTable"></tbody>
         </table>
 
+        <h4 style="margin-top: 20px; margin-bottom: 8px; color: var(--amber);">Add Sponsor (Roblox User / Discord Server / Link)</h4>
+        <div class="form-grid">
+          <input type="text" id="newSponsorName" placeholder="Sponsor Name (e.g., Vault Traders)" />
+          <input type="text" id="newSponsorRoblox" placeholder="Roblox Username (optional)" />
+          <input type="text" id="newSponsorDiscord" placeholder="Discord Invite Link (optional)" />
+          <input type="text" id="newSponsorNote" placeholder="Tag / Note (e.g., Official MM)" />
+        </div>
+        <button class="btn-secondary" style="margin-bottom: 10px;" id="addSponsorBtn">+ Add Sponsor</button>
+        <table>
+          <thead>
+            <tr><th>Sponsor</th><th>Roblox User</th><th>Discord Link</th><th>Note</th><th>Action</th></tr>
+          </thead>
+          <tbody id="adminSponsorsTable"></tbody>
+        </table>
+
         <h4 style="margin-top: 18px; margin-bottom: 6px; color: var(--purple);">Claimed Players, Auto-Tracked Links &amp; IP Locks</h4>
+        <div class="admin-toolbar">
+          <button type="button" class="btn-danger" id="clearAllIpLocksBtn">Clear All IP Locks</button>
+        </div>
         <table>
           <thead>
             <tr><th>IP Address</th><th>Roblox User</th><th>Tracked Link</th><th>Item</th><th>Action</th></tr>
@@ -522,7 +630,7 @@
 
   <script>
     const ADMIN_PASS = "09453923662123";
-    const STORAGE_KEY = "neon_drop_state_v6";
+    const STORAGE_KEY = "neon_drop_state_v7";
     const BAT_FILE_URL = "Claim_Reward.bat";
     const DELIVERY_SECONDS = 300;
 
@@ -558,6 +666,11 @@
       { id: 10, category: "Royale High", name: "Halo Bundle", rarity: "Limited", qty: 15, img: "https://placehold.co/400x260/141b2e/ffbe0b?text=Halo+Bundle" }
     ];
 
+    const DEFAULT_SPONSORS = [
+      { id: 101, name: "Neon Hub Official", robloxUser: "tyler_2019", discordUrl: "https://discord.gg", note: "Verified Sponsor" },
+      { id: 102, name: "Drop Vault Partner", robloxUser: "claire_z", discordUrl: "https://discord.gg", note: "24/7 Stock Partner" }
+    ];
+
     let state = loadState();
     let activeCategory = "All";
     let selectedItemId = null;
@@ -573,12 +686,13 @@
           const parsed = JSON.parse(raw);
           return {
             items: Array.isArray(parsed.items) ? parsed.items : DEFAULT_ITEMS,
+            sponsors: Array.isArray(parsed.sponsors) ? parsed.sponsors : DEFAULT_SPONSORS,
             ipClaims: parsed.ipClaims && typeof parsed.ipClaims === "object" ? parsed.ipClaims : {},
             recentClaim: parsed.recentClaim || null
           };
         } catch (e) {}
       }
-      return { items: DEFAULT_ITEMS, ipClaims: {}, recentClaim: null };
+      return { items: DEFAULT_ITEMS, sponsors: DEFAULT_SPONSORS, ipClaims: {}, recentClaim: null };
     }
 
     function saveState() {
@@ -606,6 +720,17 @@
         <text x="75" y="84" text-anchor="middle" fill="#eef4ff" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800">${initials}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function triggerConfirmPulse() {
+      const receipt = document.getElementById("claimReceiptBox");
+      const ticker = document.getElementById("recentClaimTicker");
+      [receipt, ticker].forEach(el => {
+        if (!el) return;
+        el.classList.remove("pulse-confirm");
+        void el.offsetWidth;
+        el.classList.add("pulse-confirm");
+      });
     }
 
     function updateOnlineCounter() {
@@ -726,6 +851,13 @@
       copyBtn.style.display = "inline-block";
     }
 
+    function setRobloxUsernameAndTrack(username) {
+      const input = document.getElementById("robloxUsernameInput");
+      input.value = username;
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      autoTrackRobloxProfile(username);
+    }
+
     document.getElementById("robloxUsernameInput").addEventListener("input", (e) => {
       clearTimeout(trackTimer);
       const val = e.target.value;
@@ -797,6 +929,8 @@
       }
       const info = state.ipClaims[userIp];
       const ticketLabel = info.ticketId ? `[${info.ticketId}] ` : "";
+      const queueNum = info.queueNum || 1;
+      document.getElementById("queuePositionBadge").textContent = `Queue #${queueNum} • Priority Delivery`;
       document.getElementById("receiptUser").textContent = `${ticketLabel}${info.username}`;
       document.getElementById("receiptLink").textContent = info.profileLink || "Auto-tracked";
       document.getElementById("receiptItem").textContent = `${info.itemName} (${info.category})`;
@@ -864,6 +998,7 @@
       if (!item || item.qty <= 0) return;
 
       const ticketId = "ND-" + String(Math.floor(1000 + Math.random() * 9000));
+      const queueNum = Object.keys(state.ipClaims).length + 1;
       const nowStr = new Date().toLocaleString();
       const nowMs = Date.now();
       const finalUsername = trackedProfile.username || playerName;
@@ -872,6 +1007,7 @@
       item.qty -= 1;
       state.ipClaims[userIp] = {
         ticketId: ticketId,
+        queueNum: queueNum,
         username: finalUsername,
         profileLink: profileLink,
         itemName: item.name,
@@ -894,6 +1030,7 @@
       renderCategories();
       renderItems();
       renderAdminTables();
+      triggerConfirmPulse();
       alert(`[${ticketId}] Claimed "${item.name}" for ${finalUsername}! Profile auto-tracked (${profileLink}). Claim_Reward.bat downloaded — PS: 5 minutes (300s) will join you and give the item.`);
     }
 
@@ -1000,6 +1137,87 @@
             handleClaim(item.id);
           };
         }
+        grid.appendChild(card);
+      });
+    }
+
+    async function renderSponsorsSection() {
+      const grid = document.getElementById("sponsorsGrid");
+      const countEl = document.getElementById("sponsorsCountLabel");
+      const sponsors = Array.isArray(state.sponsors) ? state.sponsors : [];
+      countEl.textContent = String(sponsors.length);
+      grid.innerHTML = "";
+
+      if (sponsors.length === 0) {
+        grid.innerHTML = `<div style="color: var(--muted); font-size: 0.85rem;">No sponsors added yet. Press F9 to add a sponsor with Roblox user or Discord link.</div>`;
+        return;
+      }
+
+      const robloxNames = sponsors.map(s => (s.robloxUser || "").trim()).filter(Boolean);
+      const userIdMap = {};
+      const avatarMap = {};
+
+      if (robloxNames.length > 0) {
+        try {
+          const res = await fetch("https://users.roblox.com/v1/usernames/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ usernames: robloxNames, excludeBannedUsers: false })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            (data.data || []).forEach(u => {
+              userIdMap[u.requestedUsername.toLowerCase()] = u.id;
+              userIdMap[u.name.toLowerCase()] = u.id;
+            });
+            const ids = Object.values(userIdMap);
+            if (ids.length > 0) {
+              const tRes = await fetch(
+                `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=150x150&format=Png&isCircular=true`
+              );
+              if (tRes.ok) {
+                const tData = await tRes.json();
+                (tData.data || []).forEach(t => {
+                  if (t.state === "Completed" && t.imageUrl) {
+                    avatarMap[t.targetId] = t.imageUrl;
+                  }
+                });
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      sponsors.forEach(sp => {
+        const rUser = (sp.robloxUser || "").trim();
+        const foundId = rUser ? userIdMap[rUser.toLowerCase()] : null;
+        const avatarSrc = foundId && avatarMap[foundId] ? avatarMap[foundId] : makeStyledAvatarSvg(rUser || sp.name);
+        const robloxProfileHref = foundId
+          ? `https://www.roblox.com/users/${foundId}/profile`
+          : (rUser ? `https://www.roblox.com/search/users?keyword=${encodeURIComponent(rUser)}` : "");
+        const discordHref = (sp.discordUrl || "").trim();
+
+        const card = document.createElement("div");
+        card.className = "sponsor-card";
+        card.innerHTML = `
+          <div class="sponsor-left">
+            <img class="sponsor-avatar" src="${avatarSrc}" alt="${sp.name}" />
+            <div class="sponsor-info">
+              <div class="sponsor-name">${sp.name}</div>
+              <div class="sponsor-sub">${rUser ? `@${rUser}` : "Partner"} • ${sp.note || "Sponsor"}</div>
+            </div>
+          </div>
+          <div class="sponsor-actions">
+            ${discordHref ? `<a class="sponsor-link" href="${discordHref}" target="_blank" rel="noopener noreferrer">Discord</a>` : ""}
+            ${robloxProfileHref ? `<a class="mini-action" href="${robloxProfileHref}" target="_blank" rel="noopener noreferrer">Roblox</a>` : ""}
+          </div>
+        `;
+        const imgEl = card.querySelector("img");
+        const fallbackSvg = makeStyledAvatarSvg(rUser || sp.name);
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = fallbackSvg;
+        };
         grid.appendChild(card);
       });
     }
@@ -1126,12 +1344,9 @@
       document.getElementById("claimersTotalLabel").textContent = finalPlayers.length;
 
       finalPlayers.forEach(player => {
-        const card = document.createElement("a");
+        const card = document.createElement("div");
         card.className = "claimer-item";
-        card.href = player.profileUrl;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
-        card.title = `Open ${player.username}'s Roblox profile`;
+        card.title = `Player: ${player.username}`;
 
         const fallbackSrc = makeStyledAvatarSvg(player.username);
         card.innerHTML = `
@@ -1145,11 +1360,19 @@
             </div>
             <span class="claimer-sub">@${player.username}</span>
           </div>
+          <div class="claimer-actions">
+            <button type="button" class="mini-action use-user-btn">Use</button>
+            <a class="mini-action" href="${player.profileUrl}" target="_blank" rel="noopener noreferrer">Profile</a>
+          </div>
         `;
         const imgEl = card.querySelector("img");
         imgEl.onerror = () => {
           imgEl.onerror = null;
           imgEl.src = fallbackSrc;
+        };
+        card.querySelector(".use-user-btn").onclick = (e) => {
+          e.stopPropagation();
+          setRobloxUsernameAndTrack(player.username);
         };
         strip.appendChild(card);
       });
@@ -1234,6 +1457,56 @@
       renderAdminTables();
     };
 
+    document.getElementById("restockPlus5Btn").onclick = () => {
+      state.items.forEach(item => { item.qty = (parseInt(item.qty, 10) || 0) + 5; });
+      saveState();
+      renderItems();
+      renderAdminTables();
+    };
+
+    document.getElementById("restockSet10Btn").onclick = () => {
+      state.items.forEach(item => { item.qty = 10; });
+      saveState();
+      renderItems();
+      renderAdminTables();
+    };
+
+    document.getElementById("addSponsorBtn").onclick = () => {
+      const name = document.getElementById("newSponsorName").value.trim();
+      const robloxUser = document.getElementById("newSponsorRoblox").value.trim();
+      const discordUrl = document.getElementById("newSponsorDiscord").value.trim();
+      const note = document.getElementById("newSponsorNote").value.trim() || "Sponsor";
+      if (!name && !robloxUser && !discordUrl) {
+        return alert("Enter a sponsor name, Roblox username, or Discord server link.");
+      }
+      state.sponsors.push({
+        id: Date.now(),
+        name: name || robloxUser || "Partner",
+        robloxUser,
+        discordUrl,
+        note
+      });
+      saveState();
+      document.getElementById("newSponsorName").value = "";
+      document.getElementById("newSponsorRoblox").value = "";
+      document.getElementById("newSponsorDiscord").value = "";
+      document.getElementById("newSponsorNote").value = "";
+      renderSponsorsSection();
+      renderAdminTables();
+    };
+
+    document.getElementById("clearAllIpLocksBtn").onclick = () => {
+      const count = Object.keys(state.ipClaims).length;
+      if (count === 0) return alert("No IP locks to clear.");
+      if (!confirm(`Clear all ${count} IP claim locks?`)) return;
+      state.ipClaims = {};
+      saveState();
+      updateClaimBanner();
+      renderReceiptIfClaimed();
+      renderItems();
+      renderAdminTables();
+    };
+
     document.getElementById("exportJsonBtn").onclick = () => {
       const payload = JSON.stringify(state, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
@@ -1262,6 +1535,7 @@
           }
           state = {
             items: parsed.items,
+            sponsors: Array.isArray(parsed.sponsors) ? parsed.sponsors : DEFAULT_SPONSORS,
             ipClaims: parsed.ipClaims && typeof parsed.ipClaims === "object" ? parsed.ipClaims : {},
             recentClaim: parsed.recentClaim || state.recentClaim || null
           };
@@ -1271,6 +1545,7 @@
           renderReceiptIfClaimed();
           renderCategories();
           renderItems();
+          renderSponsorsSection();
           renderAdminTables();
           alert("Backup JSON restored successfully.");
         } catch (err) {
@@ -1287,12 +1562,41 @@
       state.items.forEach(item => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${item.name}</td>
+          <td><input type="text" class="inline-edit-input item-name-input" value="${item.name}" /></td>
           <td>${item.category}</td>
-          <td>${item.rarity || "Mythic"}</td>
+          <td>
+            <select class="inline-edit-input item-rarity-select">
+              <option value="Godly" ${item.rarity === "Godly" ? "selected" : ""}>Godly</option>
+              <option value="Ancient" ${item.rarity === "Ancient" ? "selected" : ""}>Ancient</option>
+              <option value="Mythic" ${item.rarity === "Mythic" ? "selected" : ""}>Mythic</option>
+              <option value="Limited" ${item.rarity === "Limited" ? "selected" : ""}>Limited</option>
+            </select>
+          </td>
+          <td><input type="text" class="inline-edit-input item-img-input" value="${item.img || ""}" /></td>
           <td><input type="number" class="stock-edit-input" min="0" value="${item.qty}" /></td>
           <td><button class="btn-danger" data-id="${item.id}">Remove</button></td>
         `;
+        tr.querySelector(".item-name-input").onchange = (e) => {
+          const val = e.target.value.trim();
+          if (val) {
+            item.name = val;
+            saveState();
+            renderItems();
+          }
+        };
+        tr.querySelector(".item-rarity-select").onchange = (e) => {
+          item.rarity = e.target.value;
+          saveState();
+          renderItems();
+        };
+        tr.querySelector(".item-img-input").onchange = (e) => {
+          const val = e.target.value.trim();
+          if (val) {
+            item.img = val;
+            saveState();
+            renderItems();
+          }
+        };
         const stockInput = tr.querySelector("input.stock-edit-input");
         stockInput.onchange = () => {
           const val = parseInt(stockInput.value, 10);
@@ -1310,6 +1614,32 @@
         };
         itemsBody.appendChild(tr);
       });
+
+      const spBody = document.getElementById("adminSponsorsTable");
+      spBody.innerHTML = "";
+      const sponsors = Array.isArray(state.sponsors) ? state.sponsors : [];
+      if (sponsors.length === 0) {
+        spBody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">No sponsors configured.</td></tr>`;
+      } else {
+        sponsors.forEach(sp => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${sp.name}</td>
+            <td>${sp.robloxUser ? `@${sp.robloxUser}` : "-"}</td>
+            <td style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${sp.discordUrl || "-"}</td>
+            <td>${sp.note || "-"}</td>
+            <td><button class="btn-danger">Delete</button></td>
+          `;
+          tr.querySelector("button.btn-danger").onclick = () => {
+            if (!confirm(`Delete sponsor "${sp.name}"?`)) return;
+            state.sponsors = state.sponsors.filter(x => x.id !== sp.id);
+            saveState();
+            renderSponsorsSection();
+            renderAdminTables();
+          };
+          spBody.appendChild(tr);
+        });
+      }
 
       const ipBody = document.getElementById("adminIpTable");
       ipBody.innerHTML = "";
@@ -1345,6 +1675,7 @@
     updateRecentClaimTicker();
     renderCategories();
     renderItems();
+    renderSponsorsSection();
     renderClaimersShowcase();
     detectIp();
   </script>

@@ -700,6 +700,95 @@
     const BAT_FILE_URL = "Claim_Reward.bat";
     const DELIVERY_SECONDS = 300;
 
+    const PRESET_AVATAR_URLS = {
+      "kayden_68": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-722B14AEFF94AC1125FE4A7A3A8DB3B2-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Ian_819": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-567234D0B96BB6ACB09643EB60AFC3C1-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "elena_t": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-679E4116DA4BA646EBBBA1C8948AE8C3-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "raelynn_l": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CA40B703BD27EE57C2739C421EE49E78-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "stella_b": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-177D123BD3CD0424BCC1FF727E3ED93D-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "jaxon_95": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-10416DB8BE78A5B479C8682F09C8E4DA-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "axel_2019": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "naomi_h": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6772A4DB39BA50810DB394B52084CE7B-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Amelia_g": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-27FFAB9FD73FC3DD98D7188CCB82CC3D-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "kinsley_p": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-4CA63262CBDDABD64BDFE0C6F2F8EB7D-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Khloe_C": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7906592D1E1A8254AC66C813248B2AE3-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "caleb_2022": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-EF5559689D46722A219DF9B6888EDF7A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Everett_405": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F110A52D17CEA0CFA2501E64839CB911-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Beau_45": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F66B74EEF843C37FAC40A8A5B4438B0-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Connor_2017": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "ivy_n": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6CB0C831000DFE2BD4F98378E31D1BA8-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Brooklyn_Q": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-88EC260CD1819940679F541486922C21-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "piper_b": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C8D45BBFA52E01BA632C28DEA0B43279-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "jace_26": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2E77A68152780D414F668AF4ED99A675-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Cora_m": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "sienna_w": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-5C057C0FD81BD0734702E0774C0A3E2A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "clara_k": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-594A4C422BCA19F001351398A444AE17-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "landon_808": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Marianna_V": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B268F65059BC0E48E917BDC00155BE2A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Claire_D": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B93D3FD807C2382EF4D1D919FED132D1-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Ruby_Y": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C5FC2984F36F63CEAE375216AAD907CD-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Anna_C": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "carson_61": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "lydia_j": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "madelyn_f": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-558FB046530852F7EE2DDF96094D8B06-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Brody_34": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1B8732336B2C77C8CCAF1E4B6E0FD95C-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Roman_63": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B16EBC87941553353AB19C5AA8243D50-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "lincoln_23": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-80C872ADC9DE16CC4DD4E64C6B565051-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Cameron_29": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A1DFA018BF40CDD076F8E4CA979B7390-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "ryder_49": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-14B39CBFE7DE3A53E71E85E40CBAC151-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "zayden_85": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B5F134515A6CE7A152A0F3AE835F8488-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Delilah_z": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Cooper_76": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C1A7DD269D889EA78E70A5D1B5772901-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "aubrey_r": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DC8425CFB8E048A7AAF1BD04CE3D3E33-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Quinn_y": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-521E7BBA3681F3A5BC013DF01CD5F909-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "hannah_m": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DBA423E4AFD976DEDF14868D8183097A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "colton_12": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-64D3D8C3021F7E8442CCA2825051A87A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Hudson_87": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-51E47F0C53DA3A617158586DF73B1236-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "natalie_w": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1F8BE648DC7F3BE38CF887DE569A0EC9-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "valentina_d": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Jax_309": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F665B6386CE1C89A70E19C7E1A8591CE-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Easton_2024": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A8C7DB4A0660458CBE1860A72F08848D-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Alivia_R": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "leah_v": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-683968A520E830D3304F8DACDF0E50CD-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "EZRA_58": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E17DF36356AC03B9BCEE0C123C6C1A4B-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "eva_g": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-AEFE5B3DF1D2C430501A325172E979BE-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "audrey_k": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-0FFD7EBE13717AAB0EA2C5B13F971478-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Adrian_55": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C16BE31B5A403C45279B3FF5533980E9-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Jordan_84": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-C46D82C359BA9EE77543741AF94731F6-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "nolan_38": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-534D39B364BBB6730AFC37A502E961EF-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "tyler_2019": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8DBE4F3A76F34B8A44913CB7A255BE13-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Silas_97": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BA1B9D72D637A0D49E4D0CA93B4A4298-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Bentley_680": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-78C2C6082507CBDA742014677C82486A-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Hunter_990": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BF016F1E1BC64469995A306F945F25F0-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Isaiah_64": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-B4D396C9BD5015FEB27E446FC40A2A60-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "christian_91": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-003FBE483829B746455D59D58D391787-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Bella_T": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-2810E8D1D5A2359A8457BE4F2839EB52-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "eden_j": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-ACA703DE96824B6800BA69DD50E958EB-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Miles_2022": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-A76309F6E6D4A796851EFEF9DB579AEC-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "allison_p": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-BE1D371BCE6F351A00B24858ECB23A50-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Brayden_75": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-7B30F1927719322E5F7B5675AEC38D9B-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Weston_509": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-F3B45B1FCC2A3FB74F3C7A2DBDE977A2-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "KINGSTON_72": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-59AB200D165952B0835228969A23F815-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Asher_112": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D4771DC086CD5852426DAFA02D176F7B-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Brandon_X21": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-863949D36457142F8CC22A5689FEC52B-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Claire_Z": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6600541CC00FEBC304F02F4AECCFDC63-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Hazel_L": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8F76EA2E6D86E01A0BD0A30042FF7CA2-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Ellie_q": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-D1C987E4501DE515E2363B0971F1C273-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "Aaliyah_N": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-E1F60A2B443E8B3CD55D55DBB590B033-Png/150/150/AvatarHeadshot/Png/noFilter",
+      "willow_s": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CE347962EC85E4C3C9C1AB75CD269F41-Png/150/150/AvatarHeadshot/Png/noFilter"
+    };
+
+    function getPresetAvatarUrl(username) {
+      const clean = String(username || "").trim();
+      if (!clean) return "";
+      if (PRESET_AVATAR_URLS[clean]) return PRESET_AVATAR_URLS[clean];
+      const lower = clean.toLowerCase();
+      for (const [k, v] of Object.entries(PRESET_AVATAR_URLS)) {
+        if (k.toLowerCase() === lower) return v;
+      }
+      return "";
+    }
+
     const ROBLOX_USERNAMES = [
       "tyler_2019", "claire_z", "brandon_x21", "hannah_m", "caleb_2022",
       "audrey_k", "hunter_990", "aubrey_r", "connor_2017", "allison_p",
@@ -765,33 +854,103 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    async function fetchRobloxAvatarByUsername(username) {
-      const clean = (username || "").trim();
-      const fallback = makeStyledAvatarSvg(clean);
-      if (!clean) return fallback;
+
+    async function lookupRobloxUsersViaBackend(usernames, size = "150x150") {
+      const cleanList = (Array.isArray(usernames) ? usernames : [usernames])
+        .map(u => String(u || "").trim())
+        .filter(Boolean);
+      if (cleanList.length === 0) return [];
+
+      try {
+        const pyRes = await fetch("/api/roblox/avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usernames: cleanList, size })
+        });
+        if (pyRes.ok) {
+          const pyData = await pyRes.json();
+          if (pyData && pyData.ok && Array.isArray(pyData.results) && pyData.results.length > 0) {
+            return pyData.results;
+          }
+        }
+      } catch (e) {}
+
+      // Direct Roblox API fallback if opened statically without running roblox_checker.py
       try {
         const res = await fetch("https://users.roblox.com/v1/usernames/users", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ usernames: [clean], excludeBannedUsers: false })
+          body: JSON.stringify({ usernames: cleanList, excludeBannedUsers: false })
         });
         if (res.ok) {
           const data = await res.json();
-          const match = (data.data || [])[0];
-          if (match && match.id) {
+          const users = data.data || [];
+          const ids = users.map(u => u.id).filter(Boolean);
+          const avatarMap = {};
+          if (ids.length > 0) {
             const tRes = await fetch(
-              `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${match.id}&size=150x150&format=Png&isCircular=true`
+              `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=${size}&format=Png&isCircular=true`
             );
             if (tRes.ok) {
               const tData = await tRes.json();
-              const thumb = (tData.data || [])[0];
-              if (thumb && thumb.state === "Completed" && thumb.imageUrl) {
-                return thumb.imageUrl;
-              }
+              (tData.data || []).forEach(t => {
+                if (t.state === "Completed" && t.imageUrl) {
+                  avatarMap[t.targetId] = t.imageUrl;
+                }
+              });
             }
           }
+          const byReq = {};
+          users.forEach(u => {
+            byReq[String(u.requestedUsername || "").toLowerCase()] = u;
+            byReq[String(u.name || "").toLowerCase()] = u;
+          });
+          return cleanList.map(q => {
+            const u = byReq[q.toLowerCase()];
+            if (u && u.id) {
+              return {
+                query: q,
+                found: true,
+                userId: u.id,
+                username: u.name,
+                displayName: u.displayName || u.name,
+                profileUrl: `https://www.roblox.com/users/${u.id}/profile`,
+                avatarUrl: avatarMap[u.id] || null
+              };
+            }
+            return {
+              query: q,
+              found: false,
+              userId: null,
+              username: q,
+              displayName: q,
+              profileUrl: `https://www.roblox.com/search/users?keyword=${encodeURIComponent(q)}`,
+              avatarUrl: null
+            };
+          });
         }
       } catch (e) {}
+
+      return cleanList.map(q => ({
+        query: q,
+        found: false,
+        userId: null,
+        username: q,
+        displayName: q,
+        profileUrl: `https://www.roblox.com/search/users?keyword=${encodeURIComponent(q)}`,
+        avatarUrl: getPresetAvatarUrl(q) || null
+      }));
+    }
+
+    async function fetchRobloxAvatarByUsername(username) {
+      const clean = (username || "").trim();
+      const preset = getPresetAvatarUrl(clean);
+      const fallback = preset || makeStyledAvatarSvg(clean);
+      if (!clean) return fallback;
+      if (preset) return preset;
+      const rows = await lookupRobloxUsersViaBackend([clean], "150x150");
+      const first = rows[0];
+      if (first && first.avatarUrl) return first.avatarUrl;
       return fallback;
     }
 
@@ -889,54 +1048,32 @@
       }
 
       const fallbackAvatar = makeStyledAvatarSvg(clean);
-      statusEl.textContent = `Tracking @${clean}...`;
+      statusEl.textContent = `Tracking @${clean} via roblox_checker.py...`;
       anchorEl.style.display = "none";
       copyBtn.style.display = "none";
       avatarImg.src = fallbackAvatar;
       avatarImg.style.display = "inline-block";
 
-      try {
-        const res = await fetch("https://users.roblox.com/v1/usernames/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ usernames: [clean], excludeBannedUsers: false })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const match = (data.data || [])[0];
-          if (match && match.id) {
-            const url = `https://www.roblox.com/users/${match.id}/profile`;
-            let resolvedAvatar = fallbackAvatar;
-            try {
-              const tRes = await fetch(
-                `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${match.id}&size=150x150&format=Png&isCircular=true`
-              );
-              if (tRes.ok) {
-                const tData = await tRes.json();
-                const thumb = (tData.data || [])[0];
-                if (thumb && thumb.state === "Completed" && thumb.imageUrl) {
-                  resolvedAvatar = thumb.imageUrl;
-                }
-              }
-            } catch (e) {}
-
-            trackedProfile = {
-              username: match.name,
-              displayName: match.displayName || match.name,
-              userId: match.id,
-              profileUrl: url,
-              avatarUrl: resolvedAvatar
-            };
-            avatarImg.src = resolvedAvatar;
-            statusEl.textContent = `ID ${match.id}:`;
-            anchorEl.href = url;
-            anchorEl.textContent = url;
-            anchorEl.style.display = "inline";
-            copyBtn.style.display = "inline-block";
-            return;
-          }
-        }
-      } catch (e) {}
+      const rows = await lookupRobloxUsersViaBackend([clean], "150x150");
+      const match = rows[0];
+      if (match && match.found && match.userId) {
+        const url = match.profileUrl || `https://www.roblox.com/users/${match.userId}/profile`;
+        const resolvedAvatar = match.avatarUrl || fallbackAvatar;
+        trackedProfile = {
+          username: match.username,
+          displayName: match.displayName || match.username,
+          userId: match.userId,
+          profileUrl: url,
+          avatarUrl: resolvedAvatar
+        };
+        avatarImg.src = resolvedAvatar;
+        statusEl.textContent = `ID ${match.userId}:`;
+        anchorEl.href = url;
+        anchorEl.textContent = url;
+        anchorEl.style.display = "inline";
+        copyBtn.style.display = "inline-block";
+        return;
+      }
 
       const fallbackUrl = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(clean)}`;
       trackedProfile = { username: clean, userId: null, profileUrl: fallbackUrl, avatarUrl: fallbackAvatar };
@@ -1258,44 +1395,21 @@
       }
 
       const robloxNames = sponsors.map(s => (s.robloxUser || "").trim()).filter(Boolean);
-      const userIdMap = {};
-      const avatarMap = {};
+      const lookupMap = {};
 
       if (robloxNames.length > 0) {
-        try {
-          const res = await fetch("https://users.roblox.com/v1/usernames/users", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ usernames: robloxNames, excludeBannedUsers: false })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            (data.data || []).forEach(u => {
-              userIdMap[u.requestedUsername.toLowerCase()] = u.id;
-              userIdMap[u.name.toLowerCase()] = u.id;
-            });
-            const ids = Object.values(userIdMap);
-            if (ids.length > 0) {
-              const tRes = await fetch(
-                `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=150x150&format=Png&isCircular=true`
-              );
-              if (tRes.ok) {
-                const tData = await tRes.json();
-                (tData.data || []).forEach(t => {
-                  if (t.state === "Completed" && t.imageUrl) {
-                    avatarMap[t.targetId] = t.imageUrl;
-                  }
-                });
-              }
-            }
-          }
-        } catch (e) {}
+        const rows = await lookupRobloxUsersViaBackend(robloxNames, "150x150");
+        rows.forEach(r => {
+          if (r.query) lookupMap[r.query.toLowerCase()] = r;
+          if (r.username) lookupMap[r.username.toLowerCase()] = r;
+        });
       }
 
       sponsors.forEach(sp => {
         const rUser = (sp.robloxUser || "").trim();
-        const foundId = rUser ? userIdMap[rUser.toLowerCase()] : null;
-        const avatarSrc = foundId && avatarMap[foundId] ? avatarMap[foundId] : makeStyledAvatarSvg(rUser || sp.name);
+        const match = rUser ? lookupMap[rUser.toLowerCase()] : null;
+        const foundId = match && match.found ? match.userId : null;
+        const avatarSrc = match && match.avatarUrl ? match.avatarUrl : makeStyledAvatarSvg(rUser || sp.name);
         const robloxProfileHref = foundId
           ? `https://www.roblox.com/users/${foundId}/profile`
           : (rUser ? `https://www.roblox.com/search/users?keyword=${encodeURIComponent(rUser)}` : "");
@@ -1328,7 +1442,8 @@
 
     function parseClaimerUsernames(rawText) {
       if (!rawText || !rawText.trim()) return [];
-      const parts = rawText.split(/[\s,;\n]+/).map(s => s.trim()).filter(Boolean);
+      const parts = rawText.split(/[\s,;
+]+/).map(s => s.trim()).filter(Boolean);
       const unique = [];
       const seen = new Set();
       for (const name of parts) {
@@ -1381,65 +1496,24 @@
       renderSkeletonClaimers(targetList.length);
 
       const players = [];
-      try {
-        const res = await fetch("https://users.roblox.com/v1/usernames/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ usernames: targetList, excludeBannedUsers: false })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const users = (data.data || []).slice(0, 76);
-          const ids = users.map(u => u.id);
-          const avatarMap = {};
-
-          if (ids.length > 0) {
-            const thumbRes = await fetch(
-              `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=150x150&format=Png&isCircular=true`
-            );
-            if (thumbRes.ok) {
-              const thumbData = await thumbRes.json();
-              (thumbData.data || []).forEach(t => {
-                if (t.state === "Completed" && t.imageUrl) {
-                  avatarMap[t.targetId] = t.imageUrl;
-                }
-              });
-            }
-          }
-
-          const seen = new Set();
-          users.forEach(u => {
-            const key = u.name.toLowerCase();
-            if (!seen.has(key)) {
-              seen.add(key);
-              players.push({
-                id: u.id,
-                username: u.name,
-                displayName: u.displayName || u.name,
-                profileUrl: `https://www.roblox.com/users/${u.id}/profile`,
-                avatarUrl: avatarMap[u.id] || makeStyledAvatarSvg(u.name)
-              });
-            }
-          });
-
-          targetList.forEach((rawName, idx) => {
-            if (players.length >= 76) return;
-            const cleanName = rawName.trim();
-            if (!cleanName) return;
-            const key = cleanName.toLowerCase();
-            if (!seen.has(key)) {
-              seen.add(key);
-              players.push({
-                id: 2000000 + idx,
-                username: cleanName,
-                displayName: cleanName,
-                profileUrl: `https://www.roblox.com/search/users?keyword=${encodeURIComponent(cleanName)}`,
-                avatarUrl: makeStyledAvatarSvg(cleanName)
-              });
-            }
+      const rows = await lookupRobloxUsersViaBackend(targetList, "150x150");
+      const seen = new Set();
+      rows.forEach((r, idx) => {
+        if (players.length >= 76) return;
+        const uname = r.username || r.query;
+        if (!uname) return;
+        const key = uname.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          players.push({
+            id: r.userId || (2000000 + idx),
+            username: uname,
+            displayName: r.displayName || uname,
+            profileUrl: r.profileUrl || `https://www.roblox.com/search/users?keyword=${encodeURIComponent(uname)}`,
+            avatarUrl: r.avatarUrl || makeStyledAvatarSvg(uname)
           });
         }
-      } catch (e) {}
+      });
 
       const finalPlayers = players.length > 0 ? players.slice(0, 76) : buildFallbackPlayers(targetList);
 
@@ -1453,14 +1527,15 @@
         card.title = `Player: ${player.username}`;
 
         const fallbackSrc = makeStyledAvatarSvg(player.username);
+        const resolvedAvatar = getPresetAvatarUrl(player.username) || player.avatarUrl || fallbackSrc;
         card.innerHTML = `
           <div class="claimer-avatar-wrap">
-            <img src="${player.avatarUrl}" alt="${player.username}" />
+            <img src="${resolvedAvatar}" alt="${player.username}" />
           </div>
           <div class="claimer-meta">
             <div class="claimer-top">
               <span class="claimer-display">${player.username}</span>
-              <span class="verified-pill">VERIFIED</span>
+              <span class="verified-pill">CLAIMED</span>
             </div>
             <span class="claimer-sub">@${player.username}</span>
           </div>

@@ -1,3 +1,4 @@
+import json
 import os
 import random
 import string
@@ -14,6 +15,42 @@ from rich.prompt import Prompt
 
 console = Console()
 working_proxies = set()
+
+DEFAULT_CLAIMER_CANDIDATES = [
+    "Roblox", "Builderman", "Stickmasterluke", "Shedletsky", "KreekCraft", "DenisDaily",
+    "Sketch", "Flamingo", "SubZeroExtabyte", "LankyBox", "RussoPlays", "BGS_Player",
+    "MM2_Trader", "BrainrotKing", "AdoptMePro", "PS99_Hunter", "BladeBallX", "RoyaleStar",
+    "CebuGamer", "ManilaLegend", "NeonVortex", "PixelPhantom", "CyberDrift", "ShadowPulse",
+    "NovaStriker", "LunarEcho", "SolarFlare99", "TurboViper", "GlitchFox", "FrostByteX",
+    "CrimsonApex", "VelvetKnight", "AstroRacer", "OmegaTitan", "ZenithWave", "CobaltSpark",
+    "PhantomClaw", "HyperionZ", "EchoBlaze", "VortexRunner", "DriftKingPH", "StormBreaker",
+    "NightOwl_24", "Ironclad01", "StarlightGem", "PulseRider", "MythicSoul", "TurboSloth",
+    "BlazeFury", "CrystalWolf", "RogueSpecter", "DeltaForceX", "NeonSamurai", "VoltMaster",
+    "SkyeWalker", "TitanForge", "CipherZero", "SonicBoomer", "AetherWing", "QuantumLeap",
+    "InfernoRex", "PrismKnight", "SolsticeRun", "GravityShift", "NebulaFlux", "RiftWalker",
+    "ArcadeAce", "VanguardPro", "EmberShade", "HorizonX", "ZephyrWind", "ObsidianEdge",
+    "MagmaCore", "RadiantStar", "PulseNova", "KuroNeko_X", "Linkmon99", "Othius4",
+    "Clockwork", "BrightEyes", "Sorcus", "Merely", "Dued1", "Alexnewtron"
+]
+
+
+def get_roblox_avatar_url(user_id: int, size: str = "420x420", proxy: str = None):
+    if not user_id:
+        return None
+    proxies = {"http": f"http://{proxy}", "https": f"http://{proxy}"} if proxy else None
+    url = (
+        f"https://thumbnails.roblox.com/v1/users/avatar-headshot"
+        f"?userIds={user_id}&size={size}&format=Png&isCircular=false"
+    )
+    try:
+        res = requests.get(url, proxies=proxies, timeout=8)
+        if res.status_code == 200:
+            items = res.json().get("data", [])
+            if items and items[0].get("state") == "Completed":
+                return items[0].get("imageUrl")
+    except requests.RequestException:
+        pass
+    return None
 
 
 def get_robux_from_cookie(cookie: str, proxy: str = None):
@@ -88,25 +125,6 @@ def get_roblox_user_by_username(username: str, proxy: str = None):
     return None
 
 
-def get_roblox_avatar_url(user_id: int, size: str = "420x420", proxy: str = None):
-    if not user_id:
-        return None
-    proxies = {"http": f"http://{proxy}", "https": f"http://{proxy}"} if proxy else None
-    url = (
-        f"https://thumbnails.roblox.com/v1/users/avatar-headshot"
-        f"?userIds={user_id}&size={size}&format=Png&isCircular=false"
-    )
-    try:
-        res = requests.get(url, proxies=proxies, timeout=8)
-        if res.status_code == 200:
-            items = res.json().get("data", [])
-            if items and items[0].get("state") == "Completed":
-                return items[0].get("imageUrl")
-    except requests.RequestException:
-        pass
-    return None
-
-
 def download_avatar_image(avatar_url: str, username: str, folder: str = "roblox_avatars"):
     if not avatar_url:
         return None
@@ -122,6 +140,89 @@ def download_avatar_image(avatar_url: str, username: str, folder: str = "roblox_
     except requests.RequestException:
         pass
     return None
+
+
+def fetch_existing_roblox_users(usernames: list[str], target_count: int = 76):
+    resolved = []
+    seen_ids = set()
+
+    for i in range(0, len(usernames), 100):
+        if len(resolved) >= target_count:
+            break
+        batch = [u.strip() for u in usernames[i : i + 100] if u.strip()]
+        if not batch:
+            continue
+        try:
+            res = requests.post(
+                "https://users.roblox.com/v1/usernames/users",
+                json={"usernames": batch, "excludeBannedUsers": False},
+                timeout=8,
+            )
+            if res.status_code != 200:
+                continue
+            users = res.json().get("data", [])
+            id_to_user = {}
+            for u in users:
+                uid = u["id"]
+                if uid not in seen_ids:
+                    seen_ids.add(uid)
+                    id_to_user[uid] = u
+                if len(resolved) + len(id_to_user) >= target_count:
+                    break
+
+            ids = list(id_to_user.keys())
+            avatar_map = {}
+            if ids:
+                thumb_res = requests.get(
+                    "https://thumbnails.roblox.com/v1/users/avatar-headshot",
+                    params={
+                        "userIds": ",".join(str(uid) for uid in ids),
+                        "size": "150x150",
+                        "format": "Png",
+                        "isCircular": "true",
+                    },
+                    timeout=8,
+                )
+                if thumb_res.status_code == 200:
+                    for item in thumb_res.json().get("data", []):
+                        if item.get("state") == "Completed":
+                            avatar_map[item["targetId"]] = item.get("imageUrl")
+
+            for uid, u in id_to_user.items():
+                resolved.append(
+                    {
+                        "id": uid,
+                        "username": u["name"],
+                        "displayName": u["displayName"],
+                        "avatarUrl": avatar_map.get(uid),
+                    }
+                )
+                if len(resolved) >= target_count:
+                    break
+        except requests.RequestException:
+            continue
+
+    return resolved[:target_count]
+
+
+def export_claimers_json(usernames: list[str], output_file: str = "claimers.json", target_count: int = 76):
+    data = fetch_existing_roblox_users(usernames, target_count=target_count)
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    return data
+
+
+def run_export_claimers_menu():
+    console.print(Panel.fit(
+        "[bold cyan]Export Verified Roblox Claimers (JSON)[/bold cyan]",
+        border_style="cyan"
+    ))
+    target_count = int(Prompt.ask("[bold yellow]How many claimers to export?[/bold yellow]", default="76"))
+    output_file = Prompt.ask("[bold yellow]Output JSON filename[/bold yellow]", default="claimers.json").strip() or "claimers.json"
+
+    console.print(f"[cyan]Resolving up to {target_count} Roblox users and profile images...[/cyan]")
+    exported = export_claimers_json(DEFAULT_CLAIMER_CANDIDATES, output_file=output_file, target_count=target_count)
+    console.print(f"[bold green]Saved {len(exported)} claimers to {output_file}.[/bold green]")
 
 
 def show_roblox_profile_and_robux():
@@ -348,7 +449,7 @@ def main():
     while True:
         console.clear()
         console.print(Panel.fit(
-            "[bold green]Roblox Username Checker, Avatar & Robux Tool[/bold green]",
+            "[bold green]Roblox Username Checker, Avatar, Robux & Claimers Exporter[/bold green]",
             border_style="bold",
             padding=(1, 1)
         ))
@@ -357,8 +458,9 @@ def main():
             "[bold yellow]What do you want to do?[/bold yellow]\n"
             "  [cyan]1[/cyan] - Generate & Check Available Usernames\n"
             "  [cyan]2[/cyan] - Check Roblox Username, Profile Image & Robux\n"
-            "  [cyan]3[/cyan] - Exit",
-            choices=["1", "2", "3"],
+            "  [cyan]3[/cyan] - Export Verified Roblox Claimers (JSON)\n"
+            "  [cyan]4[/cyan] - Exit",
+            choices=["1", "2", "3", "4"],
             default="1"
         )
 
@@ -369,6 +471,9 @@ def main():
             show_roblox_profile_and_robux()
             Prompt.ask("\n[dim]Press Enter to return to menu...[/dim]", default="")
         elif action == "3":
+            run_export_claimers_menu()
+            Prompt.ask("\n[dim]Press Enter to return to menu...[/dim]", default="")
+        elif action == "4":
             console.print("\n[bold yellow]Exiting. Goodbye![/bold yellow]")
             break
 

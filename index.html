@@ -145,7 +145,13 @@
     <div class="grid" id="itemsGrid"></div>
 
     <div class="section-box">
-      <div class="section-title">Verified Roblox Claimers (<span id="claimersTotalLabel">76</span> Players)</div>
+      <div class="section-title">Verified Roblox Claimers (<span id="claimersTotalLabel">0</span> Players)</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <input type="text" class="player-input" id="customClaimersInput" style="flex: 1; min-width: 240px;"
+          placeholder="Paste Roblox usernames (comma or space separated, up to 76)..." />
+        <button class="btn-secondary" id="verifyCustomClaimersBtn">Verify Claimers</button>
+        <button class="btn-secondary" id="resetDefaultClaimersBtn">Use Default List</button>
+      </div>
       <div class="claimers-strip" id="claimersStrip"></div>
     </div>
   </div>
@@ -367,49 +373,101 @@
       });
     }
 
-    async function renderClaimersShowcase() {
-      const strip = document.getElementById("claimersStrip");
-      strip.innerHTML = "";
-      document.getElementById("claimedCount").textContent = SAMPLE_ROBLOX_USERS.length;
-      document.getElementById("claimersTotalLabel").textContent = SAMPLE_ROBLOX_USERS.length;
+    function parseClaimerUsernames(rawText) {
+      if (!rawText || !rawText.trim()) return [];
+      const parts = rawText.split(/[\s,;\n]+/).map(s => s.trim()).filter(Boolean);
+      const unique = [];
+      const seen = new Set();
+      for (const name of parts) {
+        const key = name.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(name);
+        }
+        if (unique.length >= 76) break;
+      }
+      return unique;
+    }
 
-      const userMap = {};
+    async function renderClaimersShowcase(customUsernames = null) {
+      const strip = document.getElementById("claimersStrip");
+      strip.innerHTML = "<span style=\"color: var(--muted);\">Loading verified Roblox players from Roblox API...</span>";
+
+      const targetList = Array.isArray(customUsernames) && customUsernames.length > 0
+        ? customUsernames.slice(0, 76)
+        : SAMPLE_ROBLOX_USERS;
+
+      const verifiedPlayers = [];
       try {
         const res = await fetch("https://users.roblox.com/v1/usernames/users", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ usernames: SAMPLE_ROBLOX_USERS, excludeBannedUsers: false })
+          body: JSON.stringify({ usernames: targetList, excludeBannedUsers: false })
         });
         if (res.ok) {
           const data = await res.json();
-          (data.data || []).forEach(u => { userMap[u.requestedUsername.toLowerCase()] = u.id; });
+          const users = (data.data || []).slice(0, 76);
+          const ids = users.map(u => u.id);
+          const avatarMap = {};
+
+          if (ids.length > 0) {
+            const thumbRes = await fetch(
+              `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=150x150&format=Png&isCircular=true`
+            );
+            if (thumbRes.ok) {
+              const thumbData = await thumbRes.json();
+              (thumbData.data || []).forEach(t => {
+                if (t.state === "Completed" && t.imageUrl) {
+                  avatarMap[t.targetId] = t.imageUrl;
+                }
+              });
+            }
+          }
+
+          users.forEach(u => {
+            if (avatarMap[u.id]) {
+              verifiedPlayers.push({
+                id: u.id,
+                username: u.name,
+                displayName: u.displayName,
+                avatarUrl: avatarMap[u.id]
+              });
+            }
+          });
         }
       } catch (e) {}
 
-      const ids = Object.values(userMap);
-      const avatarMap = {};
-      if (ids.length > 0) {
-        try {
-          const thumbRes = await fetch(
-            `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${ids.join(",")}&size=48x48&format=Png&isCircular=true`
-          );
-          if (thumbRes.ok) {
-            const thumbData = await thumbRes.json();
-            (thumbData.data || []).forEach(t => { avatarMap[t.targetId] = t.imageUrl; });
-          }
-        } catch (e) {}
+      strip.innerHTML = "";
+      document.getElementById("claimedCount").textContent = verifiedPlayers.length;
+      document.getElementById("claimersTotalLabel").textContent = verifiedPlayers.length;
+
+      if (verifiedPlayers.length === 0) {
+        strip.innerHTML = "<span style=\"color: var(--muted);\">No verified Roblox players found for that list.</span>";
+        return;
       }
 
-      SAMPLE_ROBLOX_USERS.forEach((uname, idx) => {
-        const cleanName = uname.trim();
-        const uid = userMap[cleanName.toLowerCase()];
-        const avatar = (uid && avatarMap[uid]) || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(cleanName + idx)}`;
+      verifiedPlayers.forEach(player => {
         const box = document.createElement("div");
         box.className = "claimer-item";
-        box.innerHTML = `<img src="${avatar}" alt="${cleanName}" /><span title="${cleanName}">${cleanName}</span>`;
+        box.innerHTML = `<img src="${player.avatarUrl}" alt="${player.username}" /><span title="${player.displayName} (@${player.username})">${player.username}</span>`;
         strip.appendChild(box);
       });
     }
+
+    document.getElementById("verifyCustomClaimersBtn").onclick = () => {
+      const raw = document.getElementById("customClaimersInput").value;
+      const parsed = parseClaimerUsernames(raw);
+      if (parsed.length === 0) {
+        alert("Enter at least one Roblox username to verify.");
+        return;
+      }
+      renderClaimersShowcase(parsed);
+    };
+
+    document.getElementById("resetDefaultClaimersBtn").onclick = () => {
+      document.getElementById("customClaimersInput").value = "";
+      renderClaimersShowcase(null);
+    };
 
     const adminModal = document.getElementById("adminModal");
     const adminAuthView = document.getElementById("adminAuthView");

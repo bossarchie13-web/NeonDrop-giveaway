@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON DROP // Giveaway &amp; Admin Portal</title>
+  <title>NEON DROP // Giveaway &amp; Admin Hub</title>
   <style>
     :root {
       --bg: #07090f;
@@ -13,6 +13,7 @@
       --green: #00ff66;
       --purple: #bf00ff;
       --cyan: #00e5ff;
+      --amber: #ffbe0b;
       --text: #eef4ff;
       --muted: #8fa1c4;
       --danger: #ff4d6d;
@@ -24,21 +25,23 @@
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px;
+      padding: 20px;
+      overflow-x: hidden;
     }
-    .container { max-width: 1220px; margin: 0 auto; }
+    .container { max-width: 1260px; margin: 0 auto; width: 100%; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 18px 22px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; margin-bottom: 20px;
+      gap: 12px; padding: 16px 20px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; margin-bottom: 18px;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: var(--green); }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; color: var(--green); }
     .brand span { color: var(--purple); }
-    .meta-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.85rem; color: var(--muted); }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: var(--muted); }
     .pill { padding: 6px 12px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); }
     .pill strong { color: var(--cyan); }
+
     button {
-      cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px;
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 15px;
       font-weight: 700; transition: 0.15s ease;
     }
     .btn-claim { background: linear-gradient(135deg, var(--green), var(--cyan)); color: #05110a; width: 100%; }
@@ -48,75 +51,126 @@
     .btn-admin:hover { background: rgba(191,0,255,0.28); }
     .btn-danger { background: rgba(255,77,109,0.18); color: #ff9eb0; border: 1px solid var(--danger); padding: 6px 10px; font-size: 0.8rem; }
     .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .notice {
+      padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;
+      background: rgba(0,229,255,0.09); border: 1px solid var(--cyan); font-size: 0.9rem; line-height: 1.45;
+    }
+    .notice.locked { background: rgba(255,77,109,0.12); border-color: var(--danger); color: #ffb3c1; }
+
+    .player-setup-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .player-setup-title { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+    .player-setup-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+    }
+    .field-label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
-      align-items: center; margin-bottom: 20px;
+      align-items: center; margin-bottom: 16px;
     }
     .categories { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; }
+    .cat-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 13px; font-size: 0.85rem; }
     .cat-btn.active { background: rgba(0,229,255,0.14); color: var(--cyan); border-color: var(--cyan); }
 
-    .input-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .player-input {
+    .filter-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: 100%; margin-top: 4px; }
+    .input-control, select {
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 14px; border-radius: 10px; min-width: 210px;
+      padding: 9px 12px; border-radius: 10px; width: 100%; font-size: 0.9rem;
     }
+    .input-control:focus, select:focus { outline: none; border-color: var(--cyan); }
+    .search-box { flex: 1; min-width: 200px; }
+    .sort-box { width: auto; min-width: 170px; }
 
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 16px; margin-bottom: 24px;
     }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; display: flex; flex-direction: column; gap: 9px; transition: 0.15s ease;
     }
+    .card.selected, .card:hover { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(0,229,255,0.22); }
+    .card.rarity-godly { border-color: rgba(0,255,102,0.45); }
+    .card.rarity-ancient { border-color: rgba(191,0,255,0.45); }
+    .card.rarity-mythic { border-color: rgba(0,229,255,0.45); }
+    .card.rarity-limited { border-color: rgba(255,190,11,0.5); }
+
     .card img {
       width: 100%; height: 140px; object-fit: cover; border-radius: 10px;
       background: var(--panel-2); border: 1px solid var(--border);
     }
-    .card-cat { font-size: 0.75rem; text-transform: uppercase; color: var(--purple); font-weight: 700; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-cat { font-size: 0.72rem; text-transform: uppercase; color: var(--purple); font-weight: 700; }
+    .rarity-badge {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel-2);
+    }
+    .rarity-godly .rarity-badge { color: var(--green); border-color: var(--green); }
+    .rarity-ancient .rarity-badge { color: #e280ff; border-color: var(--purple); }
+    .rarity-mythic .rarity-badge { color: var(--cyan); border-color: var(--cyan); }
+    .rarity-limited .rarity-badge { color: var(--amber); border-color: var(--amber); }
+
     .card-title { font-size: 1.05rem; font-weight: 700; }
-    .card-stock { font-size: 0.85rem; color: var(--muted); }
+    .card-stock { font-size: 0.84rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .low-stock { color: var(--danger); font-weight: 700; }
 
     .section-box {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; margin-bottom: 22px;
     }
-    .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--cyan); }
+    .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; color: var(--cyan); }
     .claimers-strip {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
-      max-height: 280px; overflow-y: auto; padding-right: 4px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px;
+      max-height: 290px; overflow-y: auto; padding-right: 4px;
     }
     .claimer-item {
-      display: flex; align-items: center; gap: 8px; background: var(--panel-2);
-      border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: 0.82rem;
+      display: flex; align-items: center; gap: 9px; background: var(--panel-2);
+      border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-size: 0.82rem;
     }
-    .claimer-item img { width: 32px; height: 32px; border-radius: 50%; background: #090c14; flex-shrink: 0; }
-    .claimer-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .claimer-item img { width: 34px; height: 34px; border-radius: 50%; background: #090c14; flex-shrink: 0; object-fit: cover; }
+    .claimer-meta { display: flex; flex-direction: column; overflow: hidden; }
+    .claimer-display { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .claimer-sub { font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .receipt-box {
+      display: none; background: rgba(0,255,102,0.06); border: 1px solid var(--green);
+      border-radius: 14px; padding: 16px; margin-bottom: 22px;
+    }
+    .receipt-box.show { display: block; }
+    .receipt-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+      margin-top: 10px; font-size: 0.88rem;
+    }
+    .receipt-cell { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .receipt-cell small { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 3px; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--panel); border: 1px solid var(--purple); border-radius: 16px;
-      padding: 22px; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      padding: 20px; width: 100%; max-width: 840px; max-height: 90vh; overflow-y: auto;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    input, select {
-      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 12px; border-radius: 8px; width: 100%;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
     th { color: var(--cyan); }
-    .notice {
-      padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;
-      background: rgba(0,229,255,0.1); border: 1px solid var(--cyan); font-size: 0.9rem;
+    .stock-edit-input { width: 72px; padding: 5px 8px; font-size: 0.82rem; }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      header { padding: 14px; }
+      .brand { font-size: 1.15rem; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .modal { padding: 14px; }
     }
-    .notice.locked { background: rgba(255,77,109,0.12); border-color: var(--danger); color: #ffb3c1; }
   </style>
 </head>
 <body>
@@ -124,21 +178,54 @@
     <header>
       <div class="brand">NEON<span>DROP</span> // GIVEAWAY</div>
       <div class="meta-bar">
-        <div class="pill">IP Status: <strong id="ipDisplay">Detecting...</strong></div>
+        <div class="pill">IP: <strong id="ipDisplay">Detecting...</strong></div>
         <div class="pill">Claim Status: <strong id="claimStatus">Checking...</strong></div>
-        <div class="pill">Claimed Players: <strong id="claimedCount">76</strong></div>
+        <div class="pill">Verified Claimers: <strong id="claimedCount">0</strong></div>
         <button class="btn-admin" id="openAdminBtn">Admin (F9)</button>
       </div>
     </header>
 
     <div class="notice" id="infoBanner">
-      Click any giveaway item to download <strong>Claim_Reward.bat</strong>. Double-click it to open: admin invites you to the server and calls to verify while waiting <strong>5 minutes (300s)</strong>. Press <strong>F9</strong> for Admin.
+      Enter your <strong>Roblox username</strong> and <strong>Roblox profile link</strong> below, then click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.
+    </div>
+
+    <div class="player-setup-card">
+      <div class="player-setup-title">Player Claim Details (Joined Within 5 Minutes to Receive Item)</div>
+      <div class="player-setup-grid">
+        <div>
+          <label class="field-label" for="robloxUsernameInput">What is your user on Roblox?</label>
+          <input type="text" class="input-control" id="robloxUsernameInput" placeholder="e.g., YourRobloxUsername" />
+        </div>
+        <div>
+          <label class="field-label" for="robloxProfileLinkInput">Paste your Roblox profile link</label>
+          <input type="url" class="input-control" id="robloxProfileLinkInput" placeholder="https://www.roblox.com/users/123456789/profile" />
+        </div>
+      </div>
+    </div>
+
+    <div class="receipt-box" id="claimReceiptBox">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <strong style="color: var(--green); font-size: 1rem;">Claim Submitted — Claim_Reward.bat Downloaded</strong>
+        <span style="font-size: 0.82rem; color: var(--cyan);">PS: Admin will join you in 5 minutes (300s) to give the item.</span>
+      </div>
+      <div class="receipt-grid">
+        <div class="receipt-cell"><small>Roblox Username</small><strong id="receiptUser">-</strong></div>
+        <div class="receipt-cell"><small>Roblox Profile Link</small><strong id="receiptLink" style="word-break: break-all;">-</strong></div>
+        <div class="receipt-cell"><small>Claimed Item &amp; Game</small><strong id="receiptItem">-</strong></div>
+        <div class="receipt-cell"><small>Claim Time &amp; IP Lock</small><strong id="receiptMeta">-</strong></div>
+      </div>
     </div>
 
     <div class="controls">
       <div class="categories" id="categoryBar"></div>
-      <div class="input-group">
-        <input type="text" class="player-input" id="robloxUsernameInput" placeholder="Roblox username..." />
+      <div class="filter-tools">
+        <input type="text" class="input-control search-box" id="searchInput" placeholder="Search item or game..." />
+        <select class="sort-box" id="sortSelect">
+          <option value="default">Sort: Featured</option>
+          <option value="stock-desc">Stock: High to Low</option>
+          <option value="stock-asc">Stock: Low to High</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
       </div>
     </div>
 
@@ -147,8 +234,8 @@
     <div class="section-box">
       <div class="section-title">Verified Roblox Claimers (<span id="claimersTotalLabel">0</span> Players)</div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-        <input type="text" class="player-input" id="customClaimersInput" style="flex: 1; min-width: 240px;"
-          placeholder="Paste Roblox usernames (comma or space separated, up to 76)..." />
+        <input type="text" class="input-control" id="customClaimersInput" style="flex: 1; min-width: 240px;"
+          placeholder="Paste Roblox usernames (comma, space, or newline separated, up to 76)..." />
         <button class="btn-secondary" id="verifyCustomClaimersBtn">Verify Claimers</button>
         <button class="btn-secondary" id="resetDefaultClaimersBtn">Use Default List</button>
       </div>
@@ -161,9 +248,9 @@
     <div class="modal">
       <div id="adminAuthView">
         <h3 style="margin-bottom: 10px; color: var(--purple);">Admin Login (Shortcut: F9)</h3>
-        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">Enter admin password to manage categories, items, and IP locks.</p>
-        <div style="display: flex; gap: 10px;">
-          <input type="password" id="adminPassInput" placeholder="Admin Password" />
+        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">Enter admin password to manage categories, items, stock, and IP locks.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <input type="password" id="adminPassInput" placeholder="Admin Password" style="flex: 1; min-width: 180px;" />
           <button class="btn-admin" id="adminLoginBtn">Unlock</button>
           <button class="btn-secondary" id="closeAuthModalBtn">Cancel</button>
         </div>
@@ -171,32 +258,41 @@
       </div>
 
       <div id="adminDashboardView" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
           <h3 style="color: var(--green);">Admin Dashboard</h3>
-          <button class="btn-secondary" id="closeDashModalBtn">Close</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn-secondary" id="exportJsonBtn">Export Backup JSON</button>
+            <button class="btn-secondary" id="closeDashModalBtn">Close</button>
+          </div>
         </div>
 
         <h4 style="margin-bottom: 8px; color: var(--cyan);">Add Category &amp; Giveaway Item</h4>
         <div class="form-grid">
           <input type="text" id="newCatName" placeholder="Category (e.g., Murder Mystery 2)" />
           <input type="text" id="newItemName" placeholder="Item Name (e.g., Harvester)" />
+          <select id="newItemRarity">
+            <option value="Godly">Godly</option>
+            <option value="Ancient">Ancient</option>
+            <option value="Mythic">Mythic</option>
+            <option value="Limited">Limited</option>
+          </select>
           <input type="text" id="newItemImg" placeholder="Image URL (optional)" />
           <input type="number" id="newItemQty" placeholder="Quantity" value="5" min="1" />
         </div>
         <button class="btn-claim" style="width: auto; margin-bottom: 18px;" id="addItemBtn">+ Add Item / Category</button>
 
-        <h4 style="margin-bottom: 6px; color: var(--cyan);">Manage Items</h4>
+        <h4 style="margin-bottom: 6px; color: var(--cyan);">Manage Items &amp; Stock</h4>
         <table>
           <thead>
-            <tr><th>Item</th><th>Category</th><th>Stock</th><th>Action</th></tr>
+            <tr><th>Item</th><th>Category</th><th>Rarity</th><th>Stock</th><th>Action</th></tr>
           </thead>
           <tbody id="adminItemsTable"></tbody>
         </table>
 
-        <h4 style="margin-top: 18px; margin-bottom: 6px; color: var(--purple);">Claimed IP Locks (Reset to Allow Re-claim)</h4>
+        <h4 style="margin-top: 18px; margin-bottom: 6px; color: var(--purple);">Claimed Players, Roblox Links &amp; IP Locks</h4>
         <table>
           <thead>
-            <tr><th>IP Address</th><th>Player</th><th>Item</th><th>Action</th></tr>
+            <tr><th>IP Address</th><th>Roblox User</th><th>Profile Link</th><th>Item</th><th>Action</th></tr>
           </thead>
           <tbody id="adminIpTable"></tbody>
         </table>
@@ -206,40 +302,41 @@
 
   <script>
     const ADMIN_PASS = "09453923662123";
-    const STORAGE_KEY = "neon_drop_state_v3";
+    const STORAGE_KEY = "neon_drop_state_v4";
     const BAT_FILE_URL = "Claim_Reward.bat";
 
     const SAMPLE_ROBLOX_USERS = [
       "Roblox", "Builderman", "Stickmasterluke", "Shedletsky", "KreekCraft", "DenisDaily",
-      "Sketch", "Flamingo", "SubZeroExtabyte", "LankyBox", "RussoPlays", "BGS_Player",
-      "MM2_Trader", "BrainrotKing", "AdoptMePro", "PS99_Hunter", "BladeBallX", "RoyaleStar",
-      "CebuGamer", "ManilaLegend", "NeonVortex", "PixelPhantom", "CyberDrift", "ShadowPulse",
-      "NovaStriker", "LunarEcho", "SolarFlare99", "TurboViper", "GlitchFox", "FrostByteX",
-      "CrimsonApex", "VelvetKnight", "AstroRacer", "OmegaTitan", "ZenithWave", "CobaltSpark",
-      "PhantomClaw", "HyperionZ", "EchoBlaze", "VortexRunner", "DriftKingPH", "StormBreaker",
-      "NightOwl_24", "Ironclad01", "StarlightGem", "PulseRider", "MythicSoul", "TurboSloth",
-      "BlazeFury", "CrystalWolf", "RogueSpecter", "DeltaForceX", "NeonSamurai", "VoltMaster",
-      "SkyeWalker", "TitanForge", "CipherZero", "SonicBoomer", "AetherWing", "QuantumLeap",
-      "InfernoRex", "PrismKnight", "SolsticeRun", "GravityShift", "NebulaFlux", "RiftWalker",
-      "ArcadeAce", "VanguardPro", "EmberShade", "HorizonX", "ZephyrWind", "ObsidianEdge",
-      "MagmaCore", "RadiantStar", "PulseNova", "KuroNeko_X"
+      "Sketch", "Flamingo", "SubZeroExtabyte", "LankyBox", "RussoPlays", "Linkmon99",
+      "Othius4", "Clockwork", "BrightEyes", "Sorcus", "Merely", "Dued1", "Alexnewtron",
+      "Fgtv", "TanqR", "PrestonPlayz", "ItsFunneh", "Krew", "Breeh", "Tofuu",
+      "Poke", "Crazyman32", "CloneTrooper1019", "Asimo3089", "Badcc", "Zednov",
+      "Litozinnamon", "Maelstr0m", "EgoMoose", "Quenty", "AxisAngle", "Defaultio",
+      "Berezaa", "GollyGreg", "SuperSuper", "MightyBaseplate", "Stravant", "Boatbomber",
+      "Maximum_ADHD", "Kip", "TumbleWede", "DeeterPlays", "Baxtrix", "Phantasm",
+      "DanTDM", "MrBeast", "Dream", "TommyInnit", "Tubbo", "Quackity",
+      "GeorgeNotFound", "Sapnap", "KarlJacobs", "Ranboo", "Fundy", "Philza",
+      "Grian", "MumboJumbo", "GoodTimesWithScar", "Etho", "BdoubleO100", "TangoTek",
+      "ImpulseSV", "Xisuma", "Zedaph", "Cubfan135", "FalseSymmetry", "Stressmonster101",
+      "Ijevin", "JoeHills"
     ].slice(0, 76);
 
     const DEFAULT_ITEMS = [
-      { id: 1, category: "Murder Mystery 2", name: "Chroma Luger", qty: 10, img: "https://placehold.co/400x260/141b2e/00ff66?text=Chroma+Luger" },
-      { id: 2, category: "Murder Mystery 2", name: "Harvester", qty: 8, img: "https://placehold.co/400x260/141b2e/bf00ff?text=Harvester" },
-      { id: 3, category: "Murder Mystery 2", name: "Gingerscope", qty: 5, img: "https://placehold.co/400x260/141b2e/00e5ff?text=Gingerscope" },
-      { id: 4, category: "Steal a Brainrot", name: "Dragon Cannelloni", qty: 12, img: "https://placehold.co/400x260/141b2e/00ff66?text=Dragon+Cannelloni" },
-      { id: 5, category: "Steal a Brainrot", name: "Garama & Madungdung", qty: 7, img: "https://placehold.co/400x260/141b2e/bf00ff?text=Garama+%26+Madungdung" },
-      { id: 6, category: "Steal a Brainrot", name: "Strawberry Elephant", qty: 6, img: "https://placehold.co/400x260/141b2e/ff4d6d?text=Strawberry+Elephant" },
-      { id: 7, category: "Adopt Me!", name: "Shadow Dragon", qty: 4, img: "https://placehold.co/400x260/141b2e/00e5ff?text=Shadow+Dragon" },
-      { id: 8, category: "Pet Simulator 99", name: "Titanic Cat", qty: 9, img: "https://placehold.co/400x260/141b2e/00ff66?text=Titanic+Cat" },
-      { id: 9, category: "Blade Ball", name: "Dual Soul Greatsword", qty: 11, img: "https://placehold.co/400x260/141b2e/bf00ff?text=Soul+Greatsword" },
-      { id: 10, category: "Royale High", name: "Halo Bundle", qty: 15, img: "https://placehold.co/400x260/141b2e/00e5ff?text=Halo+Bundle" }
+      { id: 1, category: "Murder Mystery 2", name: "Chroma Luger", rarity: "Godly", qty: 10, img: "https://placehold.co/400x260/141b2e/00ff66?text=Chroma+Luger" },
+      { id: 2, category: "Murder Mystery 2", name: "Harvester", rarity: "Ancient", qty: 2, img: "https://placehold.co/400x260/141b2e/bf00ff?text=Harvester" },
+      { id: 3, category: "Murder Mystery 2", name: "Gingerscope", rarity: "Ancient", qty: 5, img: "https://placehold.co/400x260/141b2e/00e5ff?text=Gingerscope" },
+      { id: 4, category: "Steal a Brainrot", name: "Dragon Cannelloni", rarity: "Mythic", qty: 12, img: "https://placehold.co/400x260/141b2e/00ff66?text=Dragon+Cannelloni" },
+      { id: 5, category: "Steal a Brainrot", name: "Garama & Madungdung", rarity: "Mythic", qty: 2, img: "https://placehold.co/400x260/141b2e/bf00ff?text=Garama+%26+Madungdung" },
+      { id: 6, category: "Steal a Brainrot", name: "Strawberry Elephant", rarity: "Limited", qty: 6, img: "https://placehold.co/400x260/141b2e/ffbe0b?text=Strawberry+Elephant" },
+      { id: 7, category: "Adopt Me!", name: "Shadow Dragon", rarity: "Limited", qty: 4, img: "https://placehold.co/400x260/141b2e/ffbe0b?text=Shadow+Dragon" },
+      { id: 8, category: "Pet Simulator 99", name: "Titanic Cat", rarity: "Mythic", qty: 9, img: "https://placehold.co/400x260/141b2e/00e5ff?text=Titanic+Cat" },
+      { id: 9, category: "Blade Ball", name: "Dual Soul Greatsword", rarity: "Godly", qty: 11, img: "https://placehold.co/400x260/141b2e/00ff66?text=Soul+Greatsword" },
+      { id: 10, category: "Royale High", name: "Halo Bundle", rarity: "Limited", qty: 15, img: "https://placehold.co/400x260/141b2e/ffbe0b?text=Halo+Bundle" }
     ];
 
     let state = loadState();
     let activeCategory = "All";
+    let selectedItemId = null;
     let userIp = "local-browser";
 
     function loadState() {
@@ -276,6 +373,7 @@
       }
       document.getElementById("ipDisplay").textContent = userIp;
       updateClaimBanner();
+      renderReceiptIfClaimed();
       renderItems();
     }
 
@@ -290,12 +388,26 @@
         const info = state.ipClaims[userIp];
         statusEl.textContent = "LOCKED (Claimed)";
         bannerEl.className = "notice locked";
-        bannerEl.innerHTML = `Your IP (<strong>${userIp}</strong>) already claimed <strong>${info.itemName}</strong> as <strong>${info.username}</strong>. Wait for the admin to reset your IP lock.`;
+        bannerEl.innerHTML = `IP <strong>${userIp}</strong> claimed <strong>${info.itemName}</strong> as <strong>${info.username}</strong> (${info.profileLink || "No link provided"}). Admin will join within <strong>5 minutes (300s)</strong> to give the item.`;
       } else {
         statusEl.textContent = "READY TO CLAIM";
         bannerEl.className = "notice";
-        bannerEl.innerHTML = `Click any giveaway item to download <strong>Claim_Reward.bat</strong>. Double-click it to open: admin invites you to the server and calls to verify while waiting <strong>5 minutes (300s)</strong>. Press <strong>F9</strong> for Admin.`;
+        bannerEl.innerHTML = `Enter your <strong>Roblox username</strong> and <strong>Roblox profile link</strong> below, then click any item to claim and download <strong>Claim_Reward.bat</strong>. An admin will join you within <strong>5 minutes (300s)</strong> to give the item. Press <strong>F9</strong> for Admin.`;
       }
+    }
+
+    function renderReceiptIfClaimed() {
+      const box = document.getElementById("claimReceiptBox");
+      if (!hasClaimed()) {
+        box.classList.remove("show");
+        return;
+      }
+      const info = state.ipClaims[userIp];
+      document.getElementById("receiptUser").textContent = info.username;
+      document.getElementById("receiptLink").textContent = info.profileLink || "Not provided";
+      document.getElementById("receiptItem").textContent = `${info.itemName} (${info.category})`;
+      document.getElementById("receiptMeta").textContent = `${info.time} • IP: ${userIp}`;
+      box.classList.add("show");
     }
 
     function getCategories() {
@@ -324,50 +436,106 @@
         alert("This IP address has already claimed a reward. Wait for the admin to reset it.");
         return;
       }
+
+      const usernameInput = document.getElementById("robloxUsernameInput");
+      const profileLinkInput = document.getElementById("robloxProfileLinkInput");
+      const playerName = usernameInput.value.trim();
+      const profileLink = profileLinkInput.value.trim();
+
+      if (!playerName) {
+        alert("Please enter what your user on Roblox is before claiming.");
+        usernameInput.focus();
+        return;
+      }
+      if (!profileLink) {
+        alert("Please paste your Roblox profile link so the admin can join you in 5 minutes and give the item.");
+        profileLinkInput.focus();
+        return;
+      }
+
       const item = state.items.find(i => i.id === itemId);
       if (!item || item.qty <= 0) return;
 
-      const playerName = document.getElementById("robloxUsernameInput").value.trim() || "RobloxPlayer";
-
+      selectedItemId = item.id;
       item.qty -= 1;
       state.ipClaims[userIp] = {
         username: playerName,
+        profileLink: profileLink,
         itemName: item.name,
+        category: item.category,
         time: new Date().toLocaleString()
       };
       saveState();
 
       downloadConnectedBat();
       updateClaimBanner();
+      renderReceiptIfClaimed();
       renderItems();
       renderAdminTables();
-      alert(`Claimed "${item.name}" and downloaded Claim_Reward.bat. Double-click Claim_Reward.bat to open (5-minute admin invite & call wait).`);
+      alert(`Claimed "${item.name}" for ${playerName}! Claim_Reward.bat downloaded — PS: 5 minutes will join you and give the item.`);
+    }
+
+    function getFilteredAndSortedItems() {
+      const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("sortSelect")?.value || "default";
+
+      let list = state.items.filter(item => {
+        const catOk = activeCategory === "All" || item.category === activeCategory;
+        const searchOk = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          (item.rarity || "").toLowerCase().includes(query);
+        return catOk && searchOk;
+      });
+
+      if (sortMode === "stock-desc") {
+        list = [...list].sort((a, b) => b.qty - a.qty);
+      } else if (sortMode === "stock-asc") {
+        list = [...list].sort((a, b) => a.qty - b.qty);
+      } else if (sortMode === "name-asc") {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      }
+      return list;
     }
 
     function renderItems() {
       const grid = document.getElementById("itemsGrid");
       grid.innerHTML = "";
       const locked = hasClaimed();
-      const filtered = activeCategory === "All"
-        ? state.items
-        : state.items.filter(i => i.category === activeCategory);
+      const items = getFilteredAndSortedItems();
 
-      filtered.forEach(item => {
+      items.forEach(item => {
+        const rarityKey = (item.rarity || "Mythic").toLowerCase();
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = `card rarity-${rarityKey}` + (selectedItemId === item.id ? " selected" : "");
         const disabled = locked || item.qty <= 0;
+        const stockClass = item.qty > 0 && item.qty < 3 ? "low-stock" : "";
+        const stockLabel = item.qty > 0 && item.qty < 3 ? `Low Stock: ${item.qty} left` : `Stock left: ${item.qty}`;
+
         card.innerHTML = `
           <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/400x260/141b2e/00e5ff?text=Giveaway+Item'" />
-          <div class="card-cat">${item.category}</div>
+          <div class="badge-row">
+            <span class="card-cat">${item.category}</span>
+            <span class="rarity-badge">${item.rarity || "Mythic"}</span>
+          </div>
           <div class="card-title">${item.name}</div>
-          <div class="card-stock">Stock left: <strong>${item.qty}</strong></div>
+          <div class="card-stock">
+            <span class="${stockClass}">${stockLabel}</span>
+          </div>
           <button class="btn-claim" ${disabled ? "disabled" : ""}>
             ${locked ? "IP Already Claimed" : item.qty <= 0 ? "Out of Stock" : "Claim & Download .BAT"}
           </button>
         `;
+        card.addEventListener("click", () => {
+          selectedItemId = item.id;
+          renderItems();
+        });
         const btn = card.querySelector("button");
         if (!disabled) {
-          btn.onclick = () => handleClaim(item.id);
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            handleClaim(item.id);
+          };
         }
         grid.appendChild(card);
       });
@@ -449,10 +617,19 @@
       verifiedPlayers.forEach(player => {
         const box = document.createElement("div");
         box.className = "claimer-item";
-        box.innerHTML = `<img src="${player.avatarUrl}" alt="${player.username}" /><span title="${player.displayName} (@${player.username})">${player.username}</span>`;
+        box.innerHTML = `
+          <img src="${player.avatarUrl}" alt="${player.username}" />
+          <div class="claimer-meta" title="${player.displayName} (@${player.username})">
+            <span class="claimer-display">${player.displayName}</span>
+            <span class="claimer-sub">@${player.username}</span>
+          </div>
+        `;
         strip.appendChild(box);
       });
     }
+
+    document.getElementById("searchInput").addEventListener("input", renderItems);
+    document.getElementById("sortSelect").addEventListener("change", renderItems);
 
     document.getElementById("verifyCustomClaimersBtn").onclick = () => {
       const raw = document.getElementById("customClaimersInput").value;
@@ -513,12 +690,13 @@
     document.getElementById("addItemBtn").onclick = () => {
       const category = document.getElementById("newCatName").value.trim() || "General";
       const name = document.getElementById("newItemName").value.trim();
+      const rarity = document.getElementById("newItemRarity").value || "Mythic";
       const qty = parseInt(document.getElementById("newItemQty").value, 10) || 1;
       const customImg = document.getElementById("newItemImg").value.trim();
       if (!name) return alert("Please enter an item name.");
 
       const img = customImg || `https://placehold.co/400x260/141b2e/00ff66?text=${encodeURIComponent(name)}`;
-      state.items.push({ id: Date.now(), category, name, qty, img });
+      state.items.push({ id: Date.now(), category, name, rarity, qty, img });
       saveState();
 
       document.getElementById("newItemName").value = "";
@@ -526,6 +704,19 @@
       renderCategories();
       renderItems();
       renderAdminTables();
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "neon_drop_backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     function renderAdminTables() {
@@ -536,10 +727,18 @@
         tr.innerHTML = `
           <td>${item.name}</td>
           <td>${item.category}</td>
-          <td>${item.qty}</td>
+          <td>${item.rarity || "Mythic"}</td>
+          <td><input type="number" class="stock-edit-input" min="0" value="${item.qty}" /></td>
           <td><button class="btn-danger" data-id="${item.id}">Remove</button></td>
         `;
-        tr.querySelector("button").onclick = () => {
+        const stockInput = tr.querySelector("input.stock-edit-input");
+        stockInput.onchange = () => {
+          const val = parseInt(stockInput.value, 10);
+          item.qty = Number.isNaN(val) || val < 0 ? 0 : val;
+          saveState();
+          renderItems();
+        };
+        tr.querySelector("button.btn-danger").onclick = () => {
           state.items = state.items.filter(i => i.id !== item.id);
           saveState();
           renderCategories();
@@ -553,13 +752,14 @@
       ipBody.innerHTML = "";
       const entries = Object.entries(state.ipClaims);
       if (entries.length === 0) {
-        ipBody.innerHTML = `<tr><td colspan="4" style="color: var(--muted);">No claimed IPs locked yet.</td></tr>`;
+        ipBody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">No claimed IPs locked yet.</td></tr>`;
       } else {
         entries.forEach(([ip, info]) => {
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${ip}</td>
             <td>${info.username}</td>
+            <td style="max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${info.profileLink || ""}">${info.profileLink || "-"}</td>
             <td>${info.itemName}</td>
             <td><button class="btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Reset IP</button></td>
           `;
@@ -567,6 +767,7 @@
             delete state.ipClaims[ip];
             saveState();
             updateClaimBanner();
+            renderReceiptIfClaimed();
             renderItems();
             renderAdminTables();
           };

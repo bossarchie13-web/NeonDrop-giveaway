@@ -94,7 +94,6 @@
     .claimer-item img { width: 32px; height: 32px; border-radius: 50%; background: #090c14; flex-shrink: 0; }
     .claimer-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Admin Modal & Panel */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
@@ -148,7 +147,6 @@
     </div>
   </div>
 
-  <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div id="adminAuthView">
@@ -202,7 +200,7 @@
 
     const SAMPLE_ROBLOX_USERS = [
       "Roblox", "Builderman", "Stickmasterluke", "Shedletsky", "KreekCraft", "DenisDaily",
-      "Sketch", " Flamingo", "SubZeroExtabyte", "LankyBox", "RussoPlays", "BGS_Player",
+      "Sketch", "Flamingo", "SubZeroExtabyte", "LankyBox", "RussoPlays", "BGS_Player",
       "MM2_Trader", "BrainrotKing", "AdoptMePro", "PS99_Hunter", "BladeBallX", "RoyaleStar",
       "CebuGamer", "ManilaLegend", "NeonVortex", "PixelPhantom", "CyberDrift", "ShadowPulse",
       "NovaStriker", "LunarEcho", "SolarFlare99", "TurboViper", "GlitchFox", "FrostByteX",
@@ -240,7 +238,7 @@
       }
       return {
         items: DEFAULT_ITEMS,
-        ipClaims: {} // { [ip]: { username, itemName, time } }
+        ipClaims: {}
       };
     }
 
@@ -439,7 +437,6 @@
       });
     }
 
-    // Admin Modal & Actions
     const adminModal = document.getElementById("adminModal");
     const adminAuthView = document.getElementById("adminAuthView");
     const adminDashboardView = document.getElementById("adminDashboardView");
